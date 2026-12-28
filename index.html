@@ -1,0 +1,2398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Radio Pro v15</title>
+    <meta name="description" content="Radio Pro v15 - Listen to your favorite radio stations online for free and without ads on any device. Official RadioPro 15 application.">
+    <meta name="keywords" content="Radio Pro v15, internet radio, radio pro, v15, Radio Pro 15, RadioPro15, RadioPro v15, Radio Pro V, radioprov, radio pro, radio v15, radio15, radjo pro, radio pro piętnaście, radiopro, radjo pro 15, radio pro v 15, radio pto, radjo pto, radio pro w15, radio pro15">
+    <meta name="author" content="Radio Pro v15">
+    <meta name="publisher" content="Radio Pro v15">
+    <meta name="apple-mobile-web-app-title" content="Radio Pro v15">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Radio Pro v15",
+      "alternateName": ["RadioPro15", "Radio Pro 15", "RadioPro v15"],
+      "url": "https://radio-pro-v15.vercel.app/",
+      "image": "https://radio-pro-v15.vercel.app/icon-180.png"
+    }
+    </script>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="https://radio-pro-v15.vercel.app/icon-32.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="https://radio-pro-v15.vercel.app/icon-32.png">
+    <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="https://radio-pro-v15.vercel.app/icon-180.png">
+
+    <script src="https://www.google.com/recaptcha/api.js?render=YOUR_SITE_KEY_V3" async defer></script>
+
+    <style>
+        :root { --bg: #0a0a14; --accent: #007aff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg); min-height: 100vh; width: 100vw; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; color: white; padding: 15px 5px; overflow-y: auto; overflow-x: hidden; }
+        .window { width: 100%; height: auto; max-width: 500px; background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(30px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.5); transition: max-width 0.3s ease, height 0.3s ease; position: relative; margin-bottom: 20px; }
+
+        .window.expanded-mode { max-width: 650px; margin-top: 5vh; }
+        .window.expanded-mode .player { padding: 40px 20px; }
+        .window.expanded-mode .icon-box { width: 140px; height: 140px; }
+        .window.expanded-mode .icon-box img, .window.expanded-mode .icon-box .emoji-fallback { font-size: 70px; }
+        .window.expanded-mode #curName { font-size: 1.8rem; margin-bottom: 15px; }
+        .window.expanded-mode .sidebar { display: none !important; }
+
+        .controls-row { display: flex; justify-content: center; gap: 8px; margin-top: 5px; margin-bottom: 5px; width: 100%; z-index: 10; flex-wrap: wrap; }
+        .size-toggle-btn, .history-toggle-btn, .timer-toggle-btn, .eq-toggle-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: white; width: 45px; height: 35px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.2s; }
+        .size-toggle-btn:hover, .history-toggle-btn:hover, .timer-toggle-btn:hover, .eq-toggle-btn:hover { background: rgba(255,255,255,0.2); }
+        .timer-toggle-btn.active-timer { background: rgba(255, 59, 48, 0.25); border-color: #ff3b30; color: #ff453a; font-size: 11px; font-weight: bold; width: auto; padding: 0 10px; }
+
+        /* EQ BUTTON STYLING */
+        .eq-toggle-btn { font-size: 11px; font-weight: bold; width: auto; padding: 0 10px; color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.15); }
+        .eq-toggle-btn.eq-active { color: #34c759; border-color: rgba(52, 199, 89, 0.5); background: rgba(52, 199, 89, 0.15); }
+
+        .player { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; padding: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); position: relative; }
+        #viz { width: 100%; height: 50px; }
+
+        .icon-box { width: 90px; height: 90px; background: rgba(255,255,255,0.03); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 10px 0; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease; overflow: hidden; }
+        .icon-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .icon-box .emoji-fallback { font-size: 45px; }
+
+        .play-btn { width: 65px; height: 65px; background: white; color: black; border-radius: 50%; border: none; font-size: 22px; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; line-height: 1; }
+        .sidebar { flex: 1; background: rgba(0,0,0,0.2); display: flex; flex-direction: column; padding: 15px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+
+        .search-area { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 8px; display: flex; align-items: center; margin-bottom: 10px; border: 1px solid rgba(255, 255, 255, 0.1); gap: 5px; }
+        .search-area input { background: none; border: none; color: white; flex: 1; outline: none; font-size: 14px; }
+
+        .clear-search-btn { background: rgba(255,255,255,0.1); border: none; color: #ff3b30; font-weight: bold; width: 24px; height: 24px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; transition: background 0.2s; }
+        .clear-search-btn:hover { background: rgba(255,255,255,0.2); }
+
+        .list-container { flex: 1; }
+        .section-header-row { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 6px 0; gap: 6px; flex-wrap: wrap; }
+        .section-title { font-size: 10px; color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+        .gps-refresh-trigger { background: rgba(0, 122, 255, 0.15); border: 1px solid rgba(0, 122, 255, 0.3); color: #007aff; font-size: 11px; padding: 3px 8px; border-radius: 12px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 4px; transition: background 0.2s; white-space: nowrap; }
+        .gps-refresh-trigger:hover { background: rgba(0, 122, 255, 0.3); }
+
+        .item { padding: 10px; background: rgba(255,255,255,0.12); margin-bottom: 5px; border-radius: 10px; display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; border: 1px solid transparent; text-align: left; }
+        .item.playing-now { background: rgba(0, 122, 255, 0.35) !important; border-color: var(--accent); font-weight: bold; }
+
+        .item-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; overflow: hidden; background: rgba(255,255,255,0.05); font-size: 14px; flex-shrink: 0; }
+        .item-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .star { margin-left: auto; color: rgba(255,255,255,0.15); font-size: 24px; padding: 5px; }
+        .star.active { color: #ffcc00; transform: scale(1.1); }
+
+        .volume-container { display: flex; align-items: center; gap: 12px; margin-top: 8px; min-height: 32px; }
+        .vol-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); color: white; font-size: 16px; font-weight: bold; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; user-select: none; transition: background 0.2s; }
+        .vol-btn:hover { background: rgba(255, 255, 255, 0.2); }
+        input[type="range"] { width: 130px; accent-color: var(--accent); cursor: pointer; }
+
+        .ios-notice-container { display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .ios-notice { font-size: 12px; color: #ffffff; font-weight: 700; letter-spacing: 0.5px; background: rgba(255,255,255,0.1); padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); display: inline-block; z-index: 2; }
+        .ios-disabled-slider { width: 80px; opacity: 0.25; cursor: not-allowed; pointer-events: none; accent-color: var(--accent); }
+
+        .welcome-overlay, .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0a0a14; display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+        .welcome-box, .modal-box { background: #1a1a2e; border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; max-width: 440px; width: 100%; padding: 25px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+        .welcome-box h3, .modal-box h3 { font-size: 1.4rem; margin-bottom: 12px; color: var(--accent); display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .welcome-box p, .modal-box p { font-size: 0.95rem; line-height: 1.5; color: rgba(255,255,255,0.85); margin-bottom: 20px; }
+        .welcome-box ol { text-align: left; margin: 15px 0 20px 20px; color: rgba(255,255,255,0.9); font-size: 0.9rem; }
+        .welcome-box ol li { margin-bottom: 8px; }
+
+        .captcha-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10, 10, 20, 0.98); backdrop-filter: blur(15px); display: flex; align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
+
+        .challenge-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10, 10, 20, 0.92); backdrop-filter: blur(18px); display: flex; align-items: center; justify-content: center; z-index: 2100; padding: 16px; }
+        .challenge-box { background: #141427; border: 1px solid rgba(255,255,255,0.16); border-radius: 20px; max-width: 420px; width: 100%; padding: 22px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+        .challenge-box h3 { font-size: 1.25rem; color: var(--accent); margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .challenge-meta { font-size: 0.82rem; color: rgba(255,255,255,0.75); margin-bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .challenge-badge { background: rgba(0, 122, 255, 0.18); border: 1px solid rgba(0, 122, 255, 0.45); color: #66b2ff; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+        .challenge-badge.warn { background: rgba(255, 69, 58, 0.18); border-color: rgba(255, 69, 58, 0.5); color: #ff6961; }
+        .challenge-prompt { font-size: 0.95rem; color: rgba(255,255,255,0.92); margin-bottom: 14px; line-height: 1.4; }
+        .challenge-canvas { width: 100%; max-width: 300px; height: 84px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: #0b0b18; display: block; margin: 0 auto 12px auto; }
+        .challenge-input { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 11px 14px; color: white; font-size: 1rem; text-align: center; outline: none; margin-bottom: 10px; letter-spacing: 2px; font-weight: 600; }
+        .challenge-input:focus { border-color: var(--accent); }
+        .challenge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+        .challenge-tile { aspect-ratio: 1 / 1; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease; padding: 4px; }
+        .challenge-tile:hover { background: rgba(255,255,255,0.1); }
+        .challenge-tile.selected { border-color: #007aff; background: rgba(0, 122, 255, 0.25); transform: scale(0.95); }
+        .challenge-order-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+        .challenge-order-btn { background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.16); color: white; border-radius: 14px; padding: 16px 10px; font-size: 1.35rem; font-weight: 800; cursor: pointer; transition: all 0.15s ease; }
+        .challenge-order-btn:hover { background: rgba(255,255,255,0.14); }
+        .challenge-order-btn.picked { border-color: #34c759; background: rgba(52, 199, 89, 0.22); color: #7dff9b; pointer-events: none; }
+        .challenge-feedback { min-height: 20px; font-size: 0.86rem; font-weight: 600; margin-bottom: 8px; color: #ff6961; }
+        .challenge-feedback.ok { color: #34c759; }
+        .challenge-feedback.warn { color: #ffcc00; }
+        .challenge-actions { display: flex; gap: 8px; }
+        .challenge-refresh-btn { background: rgba(255,255,255,0.08); color: white; border: 1px solid rgba(255,255,255,0.16); border-radius: 25px; padding: 11px 16px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+        .challenge-submit-btn { flex: 1; background: var(--accent); color: white; border: none; border-radius: 25px; padding: 11px 18px; font-weight: 700; cursor: pointer; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .challenge-submit-btn:hover { background: #0063cc; }
+
+        .history-list { max-height: 250px; overflow-y: auto; margin-bottom: 15px; text-align: left; display: flex; flex-direction: column; gap: 5px; padding-right: 5px; }
+
+        .close-modal-btn, .welcome-btn { background: #007aff; color: white; border: none; padding: 12px 30px; font-weight: bold; border-radius: 25px; cursor: pointer; font-size: 1rem; transition: background 0.2s, transform 0.1s; width: 100%; display: block; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .close-modal-btn:hover, .welcome-btn:hover { background: #0063cc; transform: scale(1.02); }
+
+        .clear-history-btn { background: rgba(255, 59, 48, 0.2); color: #ff3b30; border: 1px solid rgba(255, 59, 48, 0.4); padding: 10px 20px; font-weight: bold; border-radius: 25px; cursor: pointer; font-size: 0.9rem; width: 100%; display: block; margin-top: 5px; transition: background 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
+        .clear-history-btn:hover { background: rgba(255, 59, 48, 0.35); }
+
+        .timer-inputs-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .timer-input-group { display: flex; flex-direction: column; align-items: center; width: 70px; }
+        .timer-input-group label { font-size: 11px; color: rgba(255,255,255,0.6); text-transform: uppercase; margin-bottom: 5px; font-weight: bold; }
+
+        .timer-input-group input { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 8px; color: white; text-align: center; font-size: 18px; font-weight: bold; outline: none; }
+        .timer-input-group input:focus { border-color: var(--accent); }
+        .timer-input-group input::placeholder { color: rgba(255, 255, 255, 0.25); font-weight: bold; }
+
+        .gps-modal-buttons { display: flex; gap: 12px; margin-top: 15px; }
+        .gps-btn-yes { background: #007aff; color: white; border: none; padding: 12px 20px; font-weight: bold; border-radius: 25px; cursor: pointer; flex: 1; font-size: 0.95rem; text-transform: uppercase; transition: background 0.2s; }
+        .gps-btn-yes:hover { background: #0063cc; }
+        .gps-btn-no { background: rgba(255,255,255,0.08); color: white; border: 1px solid rgba(255,255,255,0.15); padding: 12px 20px; font-weight: bold; border-radius: 25px; cursor: pointer; flex: 1; font-size: 0.95rem; text-transform: uppercase; transition: background 0.2s; }
+        .gps-btn-no:hover { background: rgba(255,255,255,0.15); }
+
+        .app-footer { width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px 10px; margin-top: auto; opacity: 0.45; transition: opacity 0.2s ease; text-align: center; }
+        .app-footer:hover { opacity: 0.85; }
+        .google-brand { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; }
+        .google-logo { width: 85px; height: auto; display: block; }
+        .footer-text { font-size: 11px; color: rgba(255,255,255,0.7); font-weight: 400; letter-spacing: 0.3px; line-height: 1.4; }
+    </style>
+</head>
+<body>
+    <h1 style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;">Radio Pro v15</h1>
+
+    <div class="captcha-overlay" id="captchaModal" style="display: none;">
+        <div class="modal-box">
+            <h3 id="blockedTitle" style="color: #ff3b30;">🚫 Access Blocked</h3>
+            <p id="blockedMessage" style="margin-top: 15px; font-size: 1.02rem;">
+                You have been detected as a bot. Access to Radio Pro v15 has been permanently blocked.
+            </p>
+        </div>
+    </div>
+
+    <div class="challenge-overlay" id="challengeModal" style="display: none;">
+        <div class="challenge-box">
+            <h3 id="challengeTitle">🛡️ Human Verification</h3>
+            <div class="challenge-meta">
+                <span class="challenge-badge" id="challengeAttemptsBadge">Attempts remaining: 1 / 1</span>
+            </div>
+            <p class="challenge-prompt" id="challengePrompt">Complete the verification challenge below.</p>
+            <div id="challengeContent"></div>
+            <div class="challenge-feedback" id="challengeFeedback"></div>
+            <div class="challenge-actions">
+                <button type="button" class="challenge-refresh-btn" onclick="loadNewChallenge()">↻ New</button>
+                <button type="button" class="challenge-submit-btn" id="challengeSubmitBtn" onclick="submitChallengeAnswer()">Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="welcome-overlay" id="welcomeScreen" style="display: none;">
+        <div class="welcome-box">
+            <h3>📻 Radio Pro v15</h3>
+            <p>Welcome to the official application! Here is a quick guide on how to listen:</p>
+            <ol>
+                <li>Use the <b>Search</b> bar to find your favorite radio stations.</li>
+                <li>Click on any station from the list to start playing.</li>
+                <li>Tap the <b>★ star</b> icon to save stations to your Favorites.</li>
+                <li>Use the <b>⤢ button</b> under the visualizer to expand the view!</li>
+            </ol>
+            <button class="welcome-btn" onclick="closeWelcome()">OK</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="historyModal" style="display: none;">
+        <div class="modal-box">
+            <h3>📜 Playback History</h3>
+            <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 15px;">Recently played radio stations (max 10):</p>
+            <div class="history-list" id="historyItemsContainer"></div>
+            <button class="close-modal-btn" onclick="closeHistoryModal()">✨ Close</button>
+            <button class="clear-history-btn" onclick="clearAllHistory()">🗑️ Clear history</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="timerModal" style="display: none;">
+        <div class="modal-box">
+            <h3>⏱️ Sleep Timer</h3>
+            <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 15px;">Set after how much time the radio should turn off:</p>
+            <div class="timer-inputs-row">
+                <div class="timer-input-group">
+                    <label>Hours</label>
+                    <input type="number" id="timerHours" min="0" max="23" placeholder="0">
+                </div>
+                <div class="timer-input-group">
+                    <label>Min</label>
+                    <input type="number" id="timerMinutes" min="0" max="59" placeholder="0">
+                </div>
+                <div class="timer-input-group">
+                    <label>Sec</label>
+                    <input type="number" id="timerSeconds" min="0" max="59" placeholder="0">
+                </div>
+            </div>
+            <button class="welcome-btn" onclick="startTimer()">⚡ Start Timer</button>
+            <button class="close-modal-btn" onclick="closeTimerModal()" style="background: rgba(255,255,255,0.08); color: white; border: 1px solid rgba(255,255,255,0.15);">Cancel</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="gpsModal" style="display: none;">
+        <div class="modal-box">
+            <h3>📍 Location Setup</h3>
+            <p id="gpsModalText">Are you sure you want to search using GPS?</p>
+            <div class="gps-modal-buttons">
+                <button class="gps-btn-no" onclick="closeGpsModal(false)">No thanks</button>
+                <button class="gps-btn-yes" onclick="closeGpsModal(true)">Yes, use GPS</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="window" id="appWindow">
+        <div class="player">
+            <canvas id="viz"></canvas>
+
+            <div class="controls-row">
+                <button class="size-toggle-btn" onclick="toggleLayoutSize()" title="Toggle Compact View">⤢</button>
+                <button class="history-toggle-btn" onclick="openHistoryModal()" title="Open playback history">📜</button>
+                <button class="timer-toggle-btn" id="timerBtn" onclick="clickTimerButton()" title="Set Sleep Timer">⏱️</button>
+                <button class="eq-toggle-btn" id="eqBtn" onclick="toggleEqualizerPreset()" title="Audio Sound Profile (EQ)">🎵 EQ: Flat</button>
+            </div>
+
+            <div class="icon-box" id="mainIconBox"></div>
+
+            <h2 id="curName" style="font-size: 1.2rem; margin-bottom: 5px; text-align: center;">Ready to play</h2>
+            <button class="play-btn" id="pBtn" onclick="togglePlay()">▶</button>
+
+            <div class="volume-container" id="volControl">
+                <button class="vol-btn" onclick="changeVolumeStep(-0.05)">−</button>
+                <input type="range" id="volSlider" min="0" max="1" step="0.01" value="0.8">
+                <button class="vol-btn" onclick="changeVolumeStep(0.05)">+</button>
+            </div>
+        </div>
+        <div class="sidebar">
+            <div class="search-area">
+                <input type="text" id="sIn" placeholder="Search..." onkeypress="if(event.key==='Enter') search()">
+                <button class="clear-search-btn" id="clearSearchBtn" onclick="clearSearchAndShowPopular()" title="Clear Search" style="display: none;">✕</button>
+                <button onclick="search()" style="background:none; border:none; color:var(--accent); font-weight:bold; cursor:pointer; padding: 0 5px;">OK</button>
+            </div>
+
+            <div class="list-container">
+                <div class="section-title" style="margin: 12px 0 6px 0;">MY FAVORITES ★</div>
+                <div id="favList"></div>
+                <div id="popularSection">
+                    <div class="section-header-row">
+                        <div class="section-title" id="mainListTitle">POPULAR STATIONS 📍</div>
+                        <div class="header-actions">
+                            <button class="gps-refresh-trigger" id="scopeToggleBtn" onclick="toggleRegionCountryScope()">🌍 Show Country</button>
+                            <button class="gps-refresh-trigger" id="gpsManualTrigger" onclick="forceGpsActivation()" title="Get location via GPS">Exact GPS 📍</button>
+                        </div>
+                    </div>
+                    <div id="resList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-footer">
+        <div class="google-brand">
+            <a href="https://transparencyreport.google.com/safe-browsing/search?url=radio-pro-v15.vercel.app" target="_blank" rel="noopener" style="color: inherit; display: inline-flex; align-items: center;" title="Verify Security Status on Google Safe Browsing">
+                <svg class="google-logo" viewBox="0 0 272 92" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.33 22.25 22.18zm-9.74 0c0-8.36-6.04-14.18-12.51-14.18s-12.51 5.82-12.51 14.18c0 8.28 6.04 14.18 12.51 14.18s12.51-5.9 12.51-14.18z"/>
+                    <path fill="#FBBC05" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.33 22.25 22.18zm-9.74 0c0-8.36-6.04-14.18-12.51-14.18s-12.51 5.82-12.51 14.18c0 8.28 6.04 14.18 12.51 14.18s12.51-5.9 12.51-14.18z"/>
+                    <path fill="#4285F4" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.19l8.48-3.52c1.51 3.61 5.21 7.87 11.17 7.87 7.22 0 11.67-4.48 11.67-12.87v-3.15h-.34c-2.18 2.68-6.38 5.04-11.67 5.04-11.17 0-21.33-9.74-21.33-23.07 0-13.41 10.16-23.23 21.33-23.23 5.29 0 9.49 2.35 11.67 4.95h.34v-4.11h9.42zm-8.73 21c0-8.12-5.21-14.02-11.84-14.02-6.72 0-12.35 5.9-12.35 14.02 0 8.04 5.63 13.94 12.35 13.94 6.63 0 11.84-5.9 11.84-13.94z"/>
+                    <path fill="#34A853" d="M225.25 5v64h-9.5V5h9.5z"/>
+                    <path fill="#EA4335" d="M262.01 54.48l7.81 5.21c-2.52 3.75-8.65 10.16-18.82 10.16-12.6 0-21.92-9.83-21.92-22.18 0-13.94 9.41-22.18 20.83-22.18 11.51 0 17.13 9.49 18.98 14.69l1.01 2.52-29.06 12.01c2.27 4.45 5.71 6.72 10.67 6.72 4.96 0 8.32-2.44 10.5-6.15zm-22.17-7.98l19.49-8.06c-1.09-2.77-4.2-4.7-7.98-4.7-4.87 0-11.67 4.37-11.51 12.76z"/>
+                    <path fill="#4285F4" d="M35.1 41.65v-9.33H66.9c.31 1.63.47 3.51.47 5.61 0 8.65-2.37 19.36-10.22 27.21-7.65 8.01-17.34 12.31-29.6 12.31C12.59 87.45 1 73.81 1 51.28S12.59 15.1 27.55 15.1c8.23 0 14.36 3.23 18.81 7.48l-6.6 6.6c-3.2-3-7.42-5.32-12.21-5.32-9.92 0-17.75 8.05-17.75 17.92s7.83 17.92 17.75 17.92c6.43 0 10.04-2.58 12.38-4.92 2.63-2.63 4.47-6.39 5.06-12.53H35.1z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="footer-text">
+            © 2026 Radio Pro v15. All Rights Reserved.<br>
+            Official website of the Radio Pro v15 application. Secured and verified by Google.
+        </div>
+    </div>
+
+    <!-- Safe audio playback without forced crossOrigin blocking -->
+    <audio id="audio" playsinline preload="auto"></audio>
+
+    <div style="position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;" aria-hidden="true">
+        <h2>Searches related to Radio Pro v15:</h2>
+        <p>Official website of the Radio Pro v15 application. Looking for Radio Pro 15, RadioPro15, or RadioPro v15? Here you will find stable and fast internet radio.</p>
+    </div>
+
+    <script>
+        const SITE_KEY_V3 = 'YOUR_SITE_KEY_V3';
+        const API_FETCH_LIMIT = 1000;
+        const RADIO_API_MIRRORS = [
+            'https://de1.api.radio-browser.info',
+            'https://all.api.radio-browser.info',
+            'https://nl1.api.radio-browser.info',
+            'https://at1.api.radio-browser.info'
+        ];
+
+        const REGIONAL_NETWORK_MAP = {
+            'rheinland-pfalz': ['swr1', 'swr3', 'swr4', 'rpr1', 'bigfm', 'dasding', 'rockland', 'antenne pfalz', 'antenne mainz', 'rheinwelle'],
+            'nordrhein-westfalen': ['wdr', '1live', 'radio nrw', 'antenne düsseldorf', 'radio köln', 'domradio'],
+            'bayern': ['bayern 1', 'bayern 2', 'bayern 3', 'br24', 'antenne bayern', 'gong 96.3', 'charivari', 'rock antenne'],
+            'baden-württemberg': ['swr1', 'swr3', 'swr4', 'dasding', 'bigfm', 'antenne 1', 'radio regenbogen', 'die neue welle'],
+            'hessen': ['hr1', 'hr2', 'hr3', 'hr4', 'you fm', 'ffh', 'planet radio', 'harmony fm'],
+            'niedersachsen': ['ndr 1', 'ndr 2', 'ndr info', 'n-joy', 'ffn', 'antenne niedersachsen'],
+            'hamburg': ['ndr 90.3', 'ndr 2', 'n-joy', 'radio hamburg', 'hamburg zwei', 'alsterradio'],
+            'berlin': ['rbb', 'radioeins', 'fritz', 'fluxfm', 'star fm', '94.3 rs2', 'berliner rundfunk'],
+            'sachsen': ['mdr sachsen', 'mdr jump', 'radio psr', 'hitradio rtl', 'energy sachsen'],
+            'małopolskie': ['rmf', 'radio kraków', 'eska', 'zet', 'antyradio', 'tok fm'],
+            'mazowieckie': ['radio dla ciebie', 'rmf', 'zet', 'tok fm', 'antyradio', 'eska']
+        };
+
+        // Keywords used to strictly exclude stations belonging explicitly to OTHER regions
+        const KNOWN_REGION_KEYWORDS = {
+            'rheinland-pfalz': ['rheinland-pfalz', 'rhineland-palatinate', 'rlp', 'pfalz', 'mainz', 'koblenz', 'trier', 'kaiserslautern', 'ludwigshafen'],
+            'nordrhein-westfalen': ['nordrhein-westfalen', 'north rhine-westphalia', 'nrw', 'köln', 'cologne', 'düsseldorf', 'dortmund', 'essen', 'münster', 'bonn', 'bochum', 'wuppertal', 'bielefeld'],
+            'bayern': ['bayern', 'bavaria', 'münchen', 'munich', 'nürnberg', 'nuremberg', 'augsburg', 'regensburg', 'würzburg', 'franken'],
+            'baden-württemberg': ['baden-württemberg', 'baden-wuerttemberg', 'stuttgart', 'karlsruhe', 'mannheim', 'freiburg', 'heidelberg', 'ulm', 'schwaben'],
+            'hessen': ['hessen', 'hesse', 'frankfurt', 'wiesbaden', 'kassel', 'darmstadt', 'offenbach'],
+            'niedersachsen': ['niedersachsen', 'lower saxony', 'hannover', 'hanover', 'braunschweig', 'oldenburg', 'osnabrück', 'göttingen'],
+            'hamburg': ['hamburg'],
+            'berlin': ['berlin'],
+            'sachsen': ['sachsen', 'saxony', 'dresden', 'leipzig', 'chemnitz'],
+            'małopolskie': ['małopolskie', 'malopolskie', 'małopolska', 'lesser poland', 'kraków', 'krakow', 'tarnów'],
+            'mazowieckie': ['mazowieckie', 'mazovia', 'warszawa', 'warsaw', 'radom', 'płock']
+        };
+
+        const audio = document.getElementById('audio');
+        const pBtn = document.getElementById('pBtn');
+        const canvas = document.getElementById('viz');
+        const ctx = canvas.getContext('2d');
+        const volSlider = document.getElementById('volSlider');
+
+        let favs = safeJsonParse(localStorage.getItem('RADIO_STATIONS_FINAL'), []);
+        let historyList = safeJsonParse(localStorage.getItem('RADIO_HISTORY_V15'), []);
+        const sessionDeadUuids = new Set();
+        const verifiedWorkingUuids = new Set();
+
+        let currentStationUuid = null;
+        let currentStationName = "Radio Pro v15";
+        let currentStationFavicon = "";
+        let currentStationUrl = "";
+        let currentStationObj = null;
+        let playbackTimeoutId = null;
+
+        let regionalStationsBackup = [];
+        let countryStationsBackup = [];
+        let currentSearchResultsBackup = [];
+        let isSearchingMode = false;
+
+        let userDetectedRegion = "Rheinland-Pfalz";
+        let userDetectedRegionDisplay = "Rhineland-Palatinate";
+        let userDetectedRegionAliases = ["Rheinland-Pfalz", "Rhineland-Palatinate"];
+        let userDetectedSubregion = "";
+        let userDetectedCountry = "Germany";
+        let userDetectedCountryCode = "DE";
+        let userDetectedCity = "";
+        let locationSource = "ip";
+        let currentScopeMode = "region"; // 'region' | 'country'
+
+        let waveAmplitude = 0;
+        let targetWaveAmplitude = 0;
+
+        let timerInterval = null;
+        let totalSecondsRemaining = 0;
+        let isTimerActiveAndSet = false;
+
+        function safeJsonParse(raw, fallback) {
+            try {
+                const parsed = JSON.parse(raw);
+                return parsed == null ? fallback : parsed;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        // --- UTF-8 TEXT SANITIZATION & MULTI-MIRROR FETCH ---
+        function sanitizeText(value) {
+            if (value == null) return '';
+            let str = String(value);
+            try {
+                const ta = document.createElement('textarea');
+                ta.innerHTML = str;
+                str = ta.value;
+            } catch (e) {}
+            return str
+                .replace(/\uFFFD/g, '')
+                .replace(/[\u0000-\u001F\u007F-\u009F]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { ...options, signal: controller.signal });
+                clearTimeout(timeoutId);
+                return res;
+            } catch (e) {
+                clearTimeout(timeoutId);
+                throw e;
+            }
+        }
+
+        async function fetchFromRadioMirrors(pathAndQuery) {
+            for (const mirror of RADIO_API_MIRRORS) {
+                try {
+                    const res = await fetchWithTimeout(`${mirror}${pathAndQuery}`, {
+                        headers: { 'Accept': 'application/json; charset=utf-8' }
+                    }, 8000);
+                    if (!res.ok) continue;
+                    const buffer = await res.arrayBuffer();
+                    const decodedText = new TextDecoder('utf-8', { fatal: false }).decode(buffer);
+                    const data = JSON.parse(decodedText);
+                    if (Array.isArray(data) && data.length > 0) {
+                        return data;
+                    }
+                } catch (e) {}
+            }
+            return [];
+        }
+
+        // --- SHARED TWO CONNECTED MUSICAL NOTES + "Radio Pro v15" ARTWORK ---
+        let cachedNotesArtworkPng = null;
+        let cachedNotesArtworkSvg = null;
+
+        function drawTwoNotesArtwork(targetCanvas, size) {
+            try {
+                targetCanvas.width = size;
+                targetCanvas.height = size;
+                const g = targetCanvas.getContext('2d');
+                if (!g) return false;
+
+                const scale = size / 512;
+                const grad = g.createLinearGradient(0, 0, size, size);
+                grad.addColorStop(0, '#090d1e');
+                grad.addColorStop(0.58, '#0b1e4d');
+                grad.addColorStop(1, '#0062e6');
+                g.fillStyle = grad;
+                g.fillRect(0, 0, size, size);
+
+                g.save();
+                g.scale(scale, scale);
+
+                g.fillStyle = '#ffffff';
+                const stemWidth = 38;
+                const leftStemX = 186;
+                const rightStemX = 316;
+                const leftBeamY = 104;
+                const rightBeamY = 74;
+                const beamThickness = 56;
+                const leftNoteY = 296;
+                const rightNoteY = 278;
+
+                g.beginPath();
+                g.moveTo(leftStemX, leftBeamY);
+                g.lineTo(rightStemX + stemWidth, rightBeamY);
+                g.lineTo(rightStemX + stemWidth, rightNoteY + 8);
+                g.lineTo(rightStemX, rightNoteY + 8);
+                g.lineTo(rightStemX, rightBeamY + beamThickness);
+                g.lineTo(leftStemX + stemWidth, leftBeamY + beamThickness);
+                g.lineTo(leftStemX + stemWidth, leftNoteY + 8);
+                g.lineTo(leftStemX, leftNoteY + 8);
+                g.closePath();
+                g.fill();
+
+                g.beginPath();
+                g.ellipse(leftStemX - 10, leftNoteY + 8, 56, 42, -0.32, 0, Math.PI * 2);
+                g.fill();
+
+                g.beginPath();
+                g.ellipse(rightStemX - 10, rightNoteY + 8, 56, 42, -0.32, 0, Math.PI * 2);
+                g.fill();
+
+                g.fillStyle = '#ffffff';
+                g.font = '700 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+                g.textAlign = 'center';
+                g.textBaseline = 'middle';
+                g.fillText('Radio Pro v15', 256, 426);
+
+                g.restore();
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function getNotesArtworkPng() {
+            if (cachedNotesArtworkPng) return cachedNotesArtworkPng;
+            try {
+                const c = document.createElement('canvas');
+                if (drawTwoNotesArtwork(c, 512)) {
+                    cachedNotesArtworkPng = c.toDataURL('image/png');
+                    return cachedNotesArtworkPng;
+                }
+            } catch (e) {}
+            return getNotesArtworkSvg();
+        }
+
+        function getNotesArtworkSvg() {
+            if (cachedNotesArtworkSvg) return cachedNotesArtworkSvg;
+            cachedNotesArtworkSvg =
+                'data:image/svg+xml,' +
+                encodeURIComponent(
+                    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+                        '<defs>' +
+                            '<linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                                '<stop offset="0%" stop-color="#090d1e"/>' +
+                                '<stop offset="58%" stop-color="#0b1e4d"/>' +
+                                '<stop offset="100%" stop-color="#0062e6"/>' +
+                            '</linearGradient>' +
+                        '</defs>' +
+                        '<rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>' +
+                        '<path d="M186,104 L354,74 L354,286 L316,286 L316,130 L224,146.4 L224,304 L186,304 Z" fill="#ffffff"/>' +
+                        '<ellipse cx="176" cy="304" rx="56" ry="42" transform="rotate(-18 176 304)" fill="#ffffff"/>' +
+                        '<ellipse cx="306" cy="286" rx="56" ry="42" transform="rotate(-18 306 286)" fill="#ffffff"/>' +
+                        '<text x="256" y="426" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="38" font-weight="700">Radio Pro v15</text>' +
+                    '</svg>'
+                );
+            return cachedNotesArtworkSvg;
+        }
+
+        function isInPreviewIframe() {
+            try {
+                return (window.self !== window.top);
+            } catch (e) {
+                return true;
+            }
+        }
+
+        function normalizeCoverUrl(favicon) {
+            const trimmed = sanitizeText(favicon || '');
+            if (!trimmed) return '';
+            if (/^data:image\//i.test(trimmed)) return trimmed;
+            let candidate = trimmed;
+            if (candidate.startsWith('//')) candidate = `https:${candidate}`;
+            else if (/^http:\/\//i.test(candidate) && (window.location.protocol === 'https:' || isInPreviewIframe())) {
+                candidate = candidate.replace(/^http:\/\//i, 'https://');
+            }
+            return /^https?:\/\//i.test(candidate) ? candidate : '';
+        }
+
+        function guessArtworkMimeType(url) {
+            if (/\.jpe?g(?:$|\?)/i.test(url)) return 'image/jpeg';
+            if (/\.webp(?:$|\?)/i.test(url)) return 'image/webp';
+            if (/\.svg(?:$|\?)/i.test(url)) return 'image/svg+xml';
+            if (/\.gif(?:$|\?)/i.test(url)) return 'image/gif';
+            return 'image/png';
+        }
+
+        function renderCoverInto(container, favicon, altText) {
+            if (!container) return;
+            const img = document.createElement('img');
+            img.alt = sanitizeText(altText) || 'Radio Pro v15';
+            img.referrerPolicy = 'no-referrer';
+            img.decoding = 'async';
+            const fallbackPng = getNotesArtworkPng();
+            const fallbackSvg = getNotesArtworkSvg();
+            const primaryUrl = normalizeCoverUrl(favicon);
+            const rawTrimmed = sanitizeText(favicon || '');
+            const httpFallbackUrl =
+                primaryUrl && /^https:\/\//i.test(primaryUrl) && /^http:\/\//i.test(rawTrimmed) && window.location.protocol === 'https:' && !isInPreviewIframe()
+                    ? rawTrimmed
+                    : '';
+
+            let triedHttpFallback = false;
+            let fallbackApplied = false;
+
+            const useFallbackArtwork = () => {
+                if (!container.contains(img)) return;
+                if (httpFallbackUrl && !triedHttpFallback) {
+                    triedHttpFallback = true;
+                    img.src = httpFallbackUrl;
+                    return;
+                }
+                if (fallbackApplied) return;
+                fallbackApplied = true;
+                img.onerror = () => {
+                    img.onerror = null;
+                    img.src = fallbackSvg;
+                };
+                img.src = fallbackPng;
+            };
+
+            container.innerHTML = '';
+            container.appendChild(img);
+
+            if (!primaryUrl) {
+                useFallbackArtwork();
+                return;
+            }
+
+            img.onerror = () => useFallbackArtwork();
+            img.onload = () => {
+                if (img.naturalWidth === 0 || img.naturalHeight === 0) {
+                    useFallbackArtwork();
+                }
+            };
+            img.src = primaryUrl;
+        }
+
+        // --- SAFE CROSS-PLATFORM EQUALIZER ---
+        const eqPresets = ["Flat", "Pop", "Bass", "Rock", "Vocal"];
+        let currentEqIndex = 0;
+        let audioCtx = null;
+        let biquadFilter = null;
+        let audioSourceNode = null;
+
+        function initAudioContext() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContext) return false;
+                    audioCtx = new AudioContext();
+                    biquadFilter = audioCtx.createBiquadFilter();
+                    audioSourceNode = audioCtx.createMediaElementSource(audio);
+                    audioSourceNode.connect(biquadFilter);
+                    biquadFilter.connect(audioCtx.destination);
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function toggleEqualizerPreset() {
+            currentEqIndex = (currentEqIndex + 1) % eqPresets.length;
+            const presetName = eqPresets[currentEqIndex];
+            const eqBtn = document.getElementById('eqBtn');
+
+            if (presetName === 'Flat') {
+                eqBtn.innerText = `🎵 EQ: Flat`;
+                eqBtn.classList.remove('eq-active');
+            } else {
+                eqBtn.innerText = `🎵 ${presetName}`;
+                eqBtn.classList.add('eq-active');
+            }
+
+            if (!initAudioContext() || !biquadFilter) return;
+            try {
+                if (presetName === 'Flat') {
+                    biquadFilter.type = 'allpass';
+                } else if (presetName === 'Pop') {
+                    biquadFilter.type = 'peaking';
+                    biquadFilter.frequency.value = 1000;
+                    biquadFilter.gain.value = 4;
+                } else if (presetName === 'Bass') {
+                    biquadFilter.type = 'lowshelf';
+                    biquadFilter.frequency.value = 200;
+                    biquadFilter.gain.value = 8;
+                } else if (presetName === 'Rock') {
+                    biquadFilter.type = 'peaking';
+                    biquadFilter.frequency.value = 3200;
+                    biquadFilter.gain.value = 5;
+                } else if (presetName === 'Vocal') {
+                    biquadFilter.type = 'bandpass';
+                    biquadFilter.frequency.value = 1500;
+                }
+            } catch (e) {}
+        }
+
+        // --- UNIFIED BOT PROTECTION (RADIO_BOT_SECURITY_V15) ---
+        const BOT_SECURITY_STORAGE_KEY = 'RADIO_BOT_SECURITY_V15';
+        const CHECK_INTERVAL_MS = 3 * 60 * 1000;
+        let lastClickTime = 0;
+        let rapidClickCount = 0;
+        let lastClickPos = { x: -1, y: -1 };
+        let challengeOpen = false;
+        let challengeMode = null; // 'google' | 'app' | null
+        let challengeAttemptsLeft = 0;
+        let challengeMaxAttempts = 0;
+        let activeChallenge = null;
+
+        function createDefaultBotSecurityState() {
+            return {
+                permBlocked: false,
+                blockSource: null,
+                googlePassedOnce: false,
+                appDetections: 0
+            };
+        }
+
+        function loadBotSecurityState() {
+            const parsed = safeJsonParse(localStorage.getItem(BOT_SECURITY_STORAGE_KEY), null);
+            if (!parsed) return createDefaultBotSecurityState();
+            return {
+                permBlocked: Boolean(parsed.permBlocked),
+                blockSource: (parsed.blockSource === 'google' || parsed.blockSource === 'app') ? parsed.blockSource : null,
+                googlePassedOnce: Boolean(parsed.googlePassedOnce),
+                appDetections: Number.isFinite(Number(parsed.appDetections)) ? Math.max(0, Math.floor(Number(parsed.appDetections))) : 0
+            };
+        }
+
+        function saveBotSecurityState(state) {
+            const normalized = {
+                permBlocked: Boolean(state.permBlocked),
+                blockSource: (state.blockSource === 'google' || state.blockSource === 'app') ? state.blockSource : null,
+                googlePassedOnce: Boolean(state.googlePassedOnce),
+                appDetections: Math.max(0, Math.floor(Number(state.appDetections) || 0))
+            };
+            try {
+                localStorage.setItem(BOT_SECURITY_STORAGE_KEY, JSON.stringify(normalized));
+            } catch (e) {}
+            return normalized;
+        }
+
+        let botSecurityState = loadBotSecurityState();
+
+        function detectGoogleAutomatedBrowser() {
+            if (navigator.webdriver) return true;
+            if (/HeadlessChrome|PhantomJS|Puppeteer/i.test(navigator.userAgent)) return true;
+            if (!isInPreviewIframe() && (!navigator.languages || navigator.languages.length === 0)) return true;
+            return false;
+        }
+
+        function hideChallengeModal() {
+            const challengeModal = document.getElementById('challengeModal');
+            if (challengeModal) challengeModal.style.display = 'none';
+            challengeOpen = false;
+            challengeMode = null;
+            activeChallenge = null;
+        }
+
+        function showPermanentBlockModal(source) {
+            hideChallengeModal();
+            const modal = document.getElementById('captchaModal');
+            const titleEl = document.getElementById('blockedTitle');
+            const msgEl = document.getElementById('blockedMessage');
+
+            if (titleEl) titleEl.textContent = '🚫 Access Blocked';
+            if (msgEl) {
+                msgEl.textContent = source === 'google'
+                    ? 'Google reCAPTCHA v3 permanently blocked access to Radio Pro v15.'
+                    : 'Verification failed. Access to Radio Pro v15 has been permanently blocked.';
+            }
+            if (modal) modal.style.display = 'flex';
+        }
+
+        function triggerPermanentBlock(source) {
+            botSecurityState = saveBotSecurityState({
+                ...botSecurityState,
+                permBlocked: true,
+                blockSource: source
+            });
+            showPermanentBlockModal(source);
+        }
+
+        function handleGoogleBotDetection() {
+            if (botSecurityState.permBlocked) {
+                showPermanentBlockModal(botSecurityState.blockSource);
+                return;
+            }
+            if (botSecurityState.googlePassedOnce) {
+                triggerPermanentBlock('google');
+                return;
+            }
+            if (challengeOpen) return;
+            openHumanChallenge('google', 1);
+        }
+
+        function handleAppRapidClickDetection() {
+            if (botSecurityState.permBlocked) {
+                showPermanentBlockModal(botSecurityState.blockSource);
+                return;
+            }
+            if (challengeOpen) return;
+
+            const nextDetections = botSecurityState.appDetections + 1;
+            botSecurityState = saveBotSecurityState({
+                ...botSecurityState,
+                appDetections: nextDetections
+            });
+
+            let chances = 0;
+            if (nextDetections === 1) {
+                chances = 3;
+            } else if (nextDetections === 2) {
+                chances = 1;
+            } else {
+                triggerPermanentBlock('app');
+                return;
+            }
+
+            openHumanChallenge('app', chances);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (botSecurityState.permBlocked) {
+                showPermanentBlockModal(botSecurityState.blockSource);
+                return;
+            }
+            if (challengeOpen) return;
+
+            const now = Date.now();
+            const dx = Math.abs((e.clientX || 0) - lastClickPos.x);
+            const dy = Math.abs((e.clientY || 0) - lastClickPos.y);
+            const sameSpot = (lastClickPos.x >= 0 && dx < 18 && dy < 18);
+
+            if (now - lastClickTime < (sameSpot ? 260 : 180)) {
+                rapidClickCount++;
+                if (rapidClickCount >= 9) {
+                    rapidClickCount = 0;
+                    handleAppRapidClickDetection();
+                }
+            } else {
+                rapidClickCount = 0;
+            }
+            lastClickTime = now;
+            lastClickPos = { x: e.clientX || 0, y: e.clientY || 0 };
+        }, true);
+
+        function checkBlockStatus() {
+            if (botSecurityState.permBlocked) {
+                showPermanentBlockModal(botSecurityState.blockSource);
+                return true;
+            }
+            return false;
+        }
+
+        function openHumanChallenge(mode, chances) {
+            if (botSecurityState.permBlocked) {
+                showPermanentBlockModal(botSecurityState.blockSource);
+                return;
+            }
+            challengeMode = mode;
+            challengeMaxAttempts = chances;
+            challengeAttemptsLeft = chances;
+            challengeOpen = true;
+
+            const modal = document.getElementById('challengeModal');
+            const titleEl = document.getElementById('challengeTitle');
+            const feedbackEl = document.getElementById('challengeFeedback');
+            if (titleEl) {
+                titleEl.textContent = mode === 'google'
+                    ? '🛡️ Google Security Verification'
+                    : '🛡️ Human Verification';
+            }
+            if (feedbackEl) {
+                feedbackEl.textContent = '';
+                feedbackEl.className = 'challenge-feedback';
+            }
+            updateChallengeAttemptsUI();
+            loadNewChallenge();
+            if (modal) modal.style.display = 'flex';
+        }
+
+        function updateChallengeAttemptsUI() {
+            const badge = document.getElementById('challengeAttemptsBadge');
+            if (!badge) return;
+            badge.textContent = `Attempts remaining: ${challengeAttemptsLeft} / ${challengeMaxAttempts}`;
+            if (challengeAttemptsLeft <= 1) {
+                badge.classList.add('warn');
+            } else {
+                badge.classList.remove('warn');
+            }
+        }
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function loadNewChallenge() {
+            if (botSecurityState.permBlocked) {
+                showPermanentBlockModal(botSecurityState.blockSource);
+                return;
+            }
+            const content = document.getElementById('challengeContent');
+            const promptEl = document.getElementById('challengePrompt');
+            const feedbackEl = document.getElementById('challengeFeedback');
+            const submitBtn = document.getElementById('challengeSubmitBtn');
+            if (!content || !promptEl) return;
+
+            content.innerHTML = '';
+            if (feedbackEl) {
+                feedbackEl.textContent = '';
+                feedbackEl.className = 'challenge-feedback';
+            }
+            if (submitBtn) submitBtn.style.display = 'inline-block';
+
+            const types = ['canvas_captcha', 'visual_grid', 'math_riddle', 'order_tap'];
+            const chosen = types[randInt(0, types.length - 1)];
+
+            if (chosen === 'canvas_captcha') {
+                setupCanvasCaptcha(promptEl, content);
+            } else if (chosen === 'visual_grid') {
+                setupVisualGridChallenge(promptEl, content);
+            } else if (chosen === 'math_riddle') {
+                setupMathRiddleChallenge(promptEl, content);
+            } else {
+                setupOrderTapChallenge(promptEl, content, submitBtn);
+            }
+        }
+
+        function setupCanvasCaptcha(promptEl, content) {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 4; i++) {
+                code += chars.charAt(randInt(0, chars.length - 1));
+            }
+            activeChallenge = { type: 'canvas_captcha', answer: code };
+            promptEl.textContent = 'Type / Wpisz: 4 (A = a)';
+
+            const c = document.createElement('canvas');
+            c.className = 'challenge-canvas';
+            c.width = 300;
+            c.height = 84;
+            const g = c.getContext('2d');
+
+            g.fillStyle = '#0d1124';
+            g.fillRect(0, 0, c.width, c.height);
+
+            for (let i = 0; i < 3; i++) {
+                g.beginPath();
+                g.strokeStyle = `rgba(${randInt(100, 180)}, ${randInt(140, 210)}, 255, 0.25)`;
+                g.lineWidth = 1.5;
+                g.moveTo(randInt(0, 40), randInt(0, c.height));
+                g.lineTo(randInt(240, c.width), randInt(0, c.height));
+                g.stroke();
+            }
+
+            for (let i = 0; i < 25; i++) {
+                g.fillStyle = 'rgba(180, 210, 255, 0.28)';
+                g.fillRect(randInt(0, c.width), randInt(0, c.height), 1.5, 1.5);
+            }
+
+            for (let i = 0; i < code.length; i++) {
+                g.save();
+                const x = 58 + i * 62 + randInt(-3, 3);
+                const y = 52 + randInt(-4, 4);
+                g.translate(x, y);
+                g.rotate((randInt(-10, 10) * Math.PI) / 180);
+                g.font = `bold 36px monospace`;
+                g.fillStyle = `hsl(${randInt(195, 290)}, 90%, 78%)`;
+                g.fillText(code[i], -12, 0);
+                g.restore();
+            }
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.id = 'challengeTextInput';
+            input.className = 'challenge-input';
+            input.placeholder = 'A = a';
+            input.autocomplete = 'off';
+            input.maxLength = 4;
+            input.onkeypress = (ev) => { if (ev.key === 'Enter') submitChallengeAnswer(); };
+
+            content.appendChild(c);
+            content.appendChild(input);
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function createShapeSvg(shape, color) {
+            const rot = randInt(-18, 18);
+            if (shape === 'triangle') {
+                return `<svg viewBox="0 0 80 80" width="58" height="58" style="transform:rotate(${rot}deg)"><polygon points="40,12 68,66 12,66" fill="${color}" stroke="rgba(255,255,255,0.4)" stroke-width="2"/></svg>`;
+            }
+            if (shape === 'circle') {
+                return `<svg viewBox="0 0 80 80" width="58" height="58" style="transform:rotate(${rot}deg)"><circle cx="40" cy="40" r="24" fill="${color}" stroke="rgba(255,255,255,0.4)" stroke-width="2"/></svg>`;
+            }
+            if (shape === 'square') {
+                return `<svg viewBox="0 0 80 80" width="58" height="58" style="transform:rotate(${rot}deg)"><rect x="18" y="18" width="44" height="44" rx="6" fill="${color}" stroke="rgba(255,255,255,0.4)" stroke-width="2"/></svg>`;
+            }
+            return `<svg viewBox="0 0 80 80" width="58" height="58" style="transform:rotate(${rot}deg)"><path d="M28 54V22l28-6v30" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="54" r="8" fill="${color}"/><circle cx="50" cy="46" r="8" fill="${color}"/></svg>`;
+        }
+
+        function setupVisualGridChallenge(promptEl, content) {
+            const colors = [
+                { name: '🔵', hex: '#3b82f6' },
+                { name: '🔴', hex: '#ef4444' },
+                { name: '🟢', hex: '#22c55e' }
+            ];
+            const shapes = ['triangle', 'circle', 'square', 'note'];
+            const targetShape = shapes[randInt(0, shapes.length - 1)];
+            const targetColor = colors[randInt(0, colors.length - 1)];
+
+            const labelMap = { triangle: '▲', circle: '●', square: '■', note: '🎵' };
+
+            const tiles = [];
+            const targetCount = randInt(2, 3);
+            const targetIndices = new Set();
+            while (targetIndices.size < targetCount) {
+                targetIndices.add(randInt(0, 8));
+            }
+
+            for (let i = 0; i < 9; i++) {
+                if (targetIndices.has(i)) {
+                    tiles.push({ shape: targetShape, color: targetColor, isTarget: true });
+                } else {
+                    let s = shapes[randInt(0, shapes.length - 1)];
+                    let c = colors[randInt(0, colors.length - 1)];
+                    if (s === targetShape && c.name === targetColor.name) {
+                        c = colors[(colors.indexOf(c) + 1) % colors.length];
+                    }
+                    tiles.push({ shape: s, color: c, isTarget: false });
+                }
+            }
+
+            const selected = new Set();
+            activeChallenge = { type: 'visual_grid', targetIndices, selected };
+            promptEl.textContent = `Tap ${targetCount}× ${targetColor.name} ${labelMap[targetShape]}`;
+
+            const grid = document.createElement('div');
+            grid.className = 'challenge-grid';
+
+            tiles.forEach((t, idx) => {
+                const tile = document.createElement('div');
+                tile.className = 'challenge-tile';
+                tile.innerHTML = createShapeSvg(t.shape, t.color.hex);
+                tile.onclick = () => {
+                    if (selected.has(idx)) {
+                        selected.delete(idx);
+                        tile.classList.remove('selected');
+                    } else {
+                        selected.add(idx);
+                        tile.classList.add('selected');
+                    }
+                };
+                grid.appendChild(tile);
+            });
+
+            content.appendChild(grid);
+        }
+
+        function setupMathRiddleChallenge(promptEl, content) {
+            const riddleType = randInt(0, 1);
+            let question = '';
+            let answer = '';
+
+            if (riddleType === 0) {
+                const a = randInt(1, 9);
+                const b = randInt(1, 9);
+                question = `${a} + ${b} = ?`;
+                answer = String(a + b);
+            } else {
+                const a = randInt(5, 15);
+                const b = randInt(1, Math.min(a - 1, 9));
+                question = `${a} − ${b} = ?`;
+                answer = String(a - b);
+            }
+
+            activeChallenge = { type: 'math_riddle', answer };
+            promptEl.textContent = question;
+
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.id = 'challengeTextInput';
+            input.className = 'challenge-input';
+            input.placeholder = '?';
+            input.onkeypress = (ev) => { if (ev.key === 'Enter') submitChallengeAnswer(); };
+
+            content.appendChild(input);
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function setupOrderTapChallenge(promptEl, content, submitBtn) {
+            const nums = new Set();
+            while (nums.size < 4) nums.add(randInt(1, 20));
+            const arr = Array.from(nums);
+            const sorted = [...arr].sort((a, b) => a - b);
+            const picked = [];
+
+            activeChallenge = { type: 'order_tap', sorted, picked };
+            promptEl.textContent = '1 → 2 → 3 → 4';
+            if (submitBtn) submitBtn.style.display = 'inline-block';
+
+            const grid = document.createElement('div');
+            grid.className = 'challenge-order-grid';
+
+            arr.forEach(num => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'challenge-order-btn';
+                btn.textContent = String(num);
+                btn.onclick = () => {
+                    if (picked.includes(num)) return;
+                    picked.push(num);
+                    btn.classList.add('picked');
+                    if (picked.length === 4) {
+                        submitChallengeAnswer();
+                    }
+                };
+                grid.appendChild(btn);
+            });
+
+            content.appendChild(grid);
+        }
+
+        function submitChallengeAnswer() {
+            if (!activeChallenge || botSecurityState.permBlocked) {
+                if (botSecurityState.permBlocked) showPermanentBlockModal(botSecurityState.blockSource);
+                return;
+            }
+            const feedbackEl = document.getElementById('challengeFeedback');
+            let passed = false;
+
+            if (activeChallenge.type === 'canvas_captcha') {
+                const el = document.getElementById('challengeTextInput');
+                const val = el ? el.value.trim() : '';
+                if (!val) {
+                    if (feedbackEl) {
+                        feedbackEl.textContent = '⚠️ Please enter an answer first!';
+                        feedbackEl.className = 'challenge-feedback warn';
+                    }
+                    return;
+                }
+                passed = (val.toLowerCase() === activeChallenge.answer.toLowerCase());
+            } else if (activeChallenge.type === 'math_riddle') {
+                const el = document.getElementById('challengeTextInput');
+                const val = el ? el.value.trim() : '';
+                if (!val) {
+                    if (feedbackEl) {
+                        feedbackEl.textContent = '⚠️ Please enter an answer first!';
+                        feedbackEl.className = 'challenge-feedback warn';
+                    }
+                    return;
+                }
+                passed = (val === activeChallenge.answer);
+            } else if (activeChallenge.type === 'visual_grid') {
+                const { targetIndices, selected } = activeChallenge;
+                if (selected.size === 0) {
+                    if (feedbackEl) {
+                        feedbackEl.textContent = '⚠️ Select the items first!';
+                        feedbackEl.className = 'challenge-feedback warn';
+                    }
+                    return;
+                }
+                if (targetIndices.size === selected.size) {
+                    passed = Array.from(targetIndices).every(i => selected.has(i));
+                }
+            } else if (activeChallenge.type === 'order_tap') {
+                if (activeChallenge.picked.length < 4) {
+                    if (feedbackEl) {
+                        feedbackEl.textContent = '⚠️ Tap all 4 numbers first!';
+                        feedbackEl.className = 'challenge-feedback warn';
+                    }
+                    return;
+                }
+                passed = activeChallenge.picked.length === 4 &&
+                    activeChallenge.picked.every((n, idx) => n === activeChallenge.sorted[idx]);
+            }
+
+            const currentMode = challengeMode;
+
+            if (passed) {
+                if (feedbackEl) {
+                    feedbackEl.textContent = '✓ Verified! Welcome back.';
+                    feedbackEl.className = 'challenge-feedback ok';
+                }
+                if (currentMode === 'google') {
+                    botSecurityState = saveBotSecurityState({
+                        ...botSecurityState,
+                        googlePassedOnce: true
+                    });
+                }
+                setTimeout(() => {
+                    hideChallengeModal();
+                    rapidClickCount = 0;
+                }, 450);
+                return;
+            }
+
+            challengeAttemptsLeft--;
+            updateChallengeAttemptsUI();
+
+            if (challengeAttemptsLeft <= 0) {
+                triggerPermanentBlock(currentMode === 'google' ? 'google' : 'app');
+            } else {
+                if (feedbackEl) {
+                    feedbackEl.textContent = '✗ Incorrect. Try this new challenge!';
+                    feedbackEl.className = 'challenge-feedback';
+                }
+                setTimeout(() => loadNewChallenge(), 600);
+            }
+        }
+
+        function startBackgroundV3Check() {
+            if (checkBlockStatus()) return;
+
+            if (detectGoogleAutomatedBrowser()) {
+                handleGoogleBotDetection();
+                return;
+            }
+
+            setInterval(() => {
+                if (botSecurityState.permBlocked) {
+                    showPermanentBlockModal(botSecurityState.blockSource);
+                    return;
+                }
+                if (typeof grecaptcha !== 'undefined' && SITE_KEY_V3 !== 'YOUR_SITE_KEY_V3') {
+                    grecaptcha.ready(() => {
+                        grecaptcha.execute(SITE_KEY_V3, { action: 'background_check' }).then((token) => {
+                            if (!token || detectGoogleAutomatedBrowser()) {
+                                handleGoogleBotDetection();
+                            }
+                        }).catch(() => {
+                            if (detectGoogleAutomatedBrowser()) {
+                                handleGoogleBotDetection();
+                            }
+                        });
+                    });
+                } else if (detectGoogleAutomatedBrowser()) {
+                    handleGoogleBotDetection();
+                }
+            }, CHECK_INTERVAL_MS);
+
+            checkWelcomeMessage();
+        }
+
+        if (volSlider) {
+            audio.volume = volSlider.value;
+        }
+
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        if (isIOS) {
+            const volCtrl = document.getElementById('volControl');
+            if (volCtrl) {
+                volCtrl.innerHTML = `
+                    <div class="ios-notice-container">
+                        <span class="ios-notice">Use phone volume buttons 📱</span>
+                        <input type="range" class="ios-disabled-slider" min="0" max="1" value="0.8" disabled>
+                    </div>
+                `;
+            }
+        }
+
+        audio.addEventListener('waiting', () => {
+            if (!audio.paused) pBtn.innerHTML = "⏳";
+        });
+        audio.addEventListener('stalled', () => {
+            if (!audio.paused) pBtn.innerHTML = "⏳";
+        });
+        audio.addEventListener('playing', () => {
+            if (playbackTimeoutId) {
+                clearTimeout(playbackTimeoutId);
+                playbackTimeoutId = null;
+            }
+            if (currentStationUuid) verifiedWorkingUuids.add(currentStationUuid);
+            pBtn.innerHTML = "⏸";
+        });
+        audio.addEventListener('error', () => {
+            if (currentStationObj) evictDeadStationAndTryNext(currentStationObj);
+        });
+
+        function checkWelcomeMessage() {
+            if (botSecurityState.permBlocked) return;
+            const hasSeen = localStorage.getItem('hasSeenRadioWelcomeV15');
+            if (!hasSeen) {
+                const welcomeScr = document.getElementById('welcomeScreen');
+                if (welcomeScr) welcomeScr.style.display = 'flex';
+            }
+        }
+
+        const welcomeScr = document.getElementById('welcomeScreen');
+        if (welcomeScr) {
+            welcomeScr.onclick = function(e) {
+                if (e.target === this) closeWelcome();
+            };
+        }
+
+        function closeWelcome() {
+            const welcomeScr = document.getElementById('welcomeScreen');
+            if (welcomeScr) welcomeScr.style.display = 'none';
+            localStorage.setItem('hasSeenRadioWelcomeV15', 'true');
+        }
+
+        function toggleLayoutSize() {
+            const win = document.getElementById('appWindow');
+            if (win) {
+                win.classList.toggle('expanded-mode');
+                setTimeout(() => {
+                    canvas.width = canvas.offsetWidth;
+                    canvas.height = canvas.offsetHeight;
+                    drawStaticLine();
+                }, 300);
+            }
+        }
+
+        function addToHistory(station) {
+            historyList = historyList.filter(item => item.stationuuid !== station.stationuuid);
+            historyList.unshift(station);
+            if (historyList.length > 10) {
+                historyList.pop();
+            }
+            localStorage.setItem('RADIO_HISTORY_V15', JSON.stringify(historyList));
+        }
+
+        function clearAllHistory() {
+            historyList = [];
+            localStorage.setItem('RADIO_HISTORY_V15', JSON.stringify(historyList));
+            const container = document.getElementById('historyItemsContainer');
+            if (container) {
+                container.innerHTML = `<div style="padding:15px; opacity:0.5; text-align:center; font-size:14px;">No stations found in history 📻</div>`;
+            }
+        }
+
+        function openHistoryModal() {
+            const container = document.getElementById('historyItemsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (historyList.length === 0) {
+                container.innerHTML = `<div style="padding:15px; opacity:0.5; text-align:center; font-size:14px;">No stations found in history 📻</div>`;
+            } else {
+                historyList.forEach(s => {
+                    const div = document.createElement('div');
+                    div.className = 'item';
+
+                    const iconBox = document.createElement('div');
+                    iconBox.className = 'item-icon';
+                    renderCoverInto(iconBox, s.favicon, s.name);
+
+                    const label = document.createElement('div');
+                    label.style.flex = '1';
+                    label.style.overflow = 'hidden';
+                    const titleB = document.createElement('b');
+                    titleB.textContent = sanitizeText(s.name);
+                    label.appendChild(titleB);
+
+                    div.appendChild(iconBox);
+                    div.appendChild(label);
+
+                    div.onclick = () => { play(s); closeHistoryModal(); };
+                    container.appendChild(div);
+                });
+            }
+            const histModal = document.getElementById('historyModal');
+            if (histModal) histModal.style.display = 'flex';
+        }
+
+        function closeHistoryModal() {
+            const histModal = document.getElementById('historyModal');
+            if (histModal) histModal.style.display = 'none';
+        }
+
+        function clickTimerButton() {
+            if (isTimerActiveAndSet) {
+                cancelTimer();
+            } else {
+                openTimerModal();
+            }
+        }
+
+        function openTimerModal() {
+            const tModal = document.getElementById('timerModal');
+            if (tModal) tModal.style.display = 'flex';
+        }
+
+        function closeTimerModal() {
+            const tModal = document.getElementById('timerModal');
+            if (tModal) tModal.style.display = 'none';
+        }
+
+        function startTimer() {
+            const hours = parseInt(document.getElementById('timerHours').value) || 0;
+            const minutes = parseInt(document.getElementById('timerMinutes').value) || 0;
+            const seconds = parseInt(document.getElementById('timerSeconds').value) || 0;
+
+            totalSecondsRemaining = (hours * 3600) + (minutes * 60) + seconds;
+
+            if (totalSecondsRemaining <= 0) {
+                const tModal = document.getElementById('timerModal');
+                if (tModal) {
+                    const p = tModal.querySelector('p');
+                    if (p) {
+                        p.textContent = "Please enter a valid amount of time!";
+                        p.style.color = "#ff453a";
+                    }
+                }
+                return;
+            }
+
+            closeTimerModal();
+            isTimerActiveAndSet = true;
+
+            const btn = document.getElementById('timerBtn');
+            btn.classList.add('active-timer');
+
+            if (audio.src && audio.src !== window.location.href && !audio.paused) {
+                runTimerInterval();
+            } else {
+                updateTimerButtonDisplay(true);
+            }
+        }
+
+        function runTimerInterval() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerButtonDisplay(false);
+
+            timerInterval = setInterval(() => {
+                if (audio.paused) {
+                    pauseTimerIntervalOnly();
+                    return;
+                }
+
+                totalSecondsRemaining--;
+                if (totalSecondsRemaining <= 0) {
+                    stopRadioByTimer();
+                } else {
+                    updateTimerButtonDisplay(false);
+                }
+            }, 1000);
+        }
+
+        function pauseTimerIntervalOnly() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = null;
+            updateTimerButtonDisplay(true);
+        }
+
+        function updateTimerButtonDisplay(isPaused = false) {
+            const btn = document.getElementById('timerBtn');
+            if (!isTimerActiveAndSet) return;
+
+            const h = Math.floor(totalSecondsRemaining / 3600);
+            const m = Math.floor((totalSecondsRemaining % 3600) / 60);
+            const s = totalSecondsRemaining % 60;
+
+            let prefix = isPaused ? "⏸ " : "⏱️ ";
+
+            if (h > 0) {
+                btn.innerText = `${prefix}${h}h`;
+            } else {
+                let displayM = m < 10 ? '0' + m : m;
+                let displayS = s < 10 ? '0' + s : s;
+                btn.innerText = `${prefix}${displayM}:${displayS}`;
+            }
+        }
+
+        function cancelTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = null;
+            totalSecondsRemaining = 0;
+            isTimerActiveAndSet = false;
+            const btn = document.getElementById('timerBtn');
+            btn.classList.remove('active-timer');
+            btn.innerText = "⏱️";
+        }
+
+        function stopRadioByTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = null;
+            totalSecondsRemaining = 0;
+            isTimerActiveAndSet = false;
+
+            const btn = document.getElementById('timerBtn');
+            btn.classList.remove('active-timer');
+            btn.innerText = "⏱️";
+
+            if (!audio.paused) {
+                audio.pause();
+                pBtn.innerHTML = "▶";
+                if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+                targetWaveAmplitude = 0;
+            }
+        }
+
+        function forceGpsActivation() {
+            openGpsAppModal("Are you sure you want to enable GPS region detection? Refreshing the page restores default IP settings.");
+        }
+
+        function openGpsAppModal(text) {
+            if (botSecurityState.permBlocked) return;
+            const modal = document.getElementById('gpsModal');
+            const txtEl = document.getElementById('gpsModalText');
+            if (modal && txtEl) {
+                txtEl.innerText = text;
+                modal.style.display = 'flex';
+            }
+        }
+
+        function closeGpsModal(userApproved) {
+            const modal = document.getElementById('gpsModal');
+            if (modal) modal.style.display = 'none';
+
+            if (userApproved) {
+                requestGpsLocation();
+            }
+        }
+
+        function updateMediaSession(name, iconUrl) {
+            if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+            const pngFallback = getNotesArtworkPng();
+            const fallbackArtwork = [
+                { src: pngFallback, sizes: '512x512', type: 'image/png' }
+            ];
+            const coverUrl = normalizeCoverUrl(iconUrl);
+
+            const applyMetadata = (artworkList) => {
+                try {
+                    navigator.mediaSession.metadata = new MediaMetadata({
+                        title: sanitizeText(name) || 'Radio Pro v15',
+                        artist: 'Radio Pro v15',
+                        album: 'Live Radio 📻',
+                        artwork: artworkList
+                    });
+                    navigator.mediaSession.playbackState = 'playing';
+                } catch (e) {}
+            };
+
+            if (!coverUrl) {
+                applyMetadata(fallbackArtwork);
+                return;
+            }
+
+            const artworkList = [
+                { src: coverUrl, sizes: '512x512', type: guessArtworkMimeType(coverUrl) },
+                ...fallbackArtwork
+            ];
+            applyMetadata(artworkList);
+        }
+
+        if ('mediaSession' in navigator) {
+            navigator.mediaSession.setActionHandler('play', () => { togglePlay(); });
+            navigator.mediaSession.setActionHandler('pause', () => { togglePlay(); });
+        }
+
+        function drawStaticLine() {
+            if (!canvas || !ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.strokeStyle = '#007aff';
+            ctx.lineWidth = 3;
+            ctx.moveTo(0, canvas.height / 2);
+            ctx.lineTo(canvas.width, canvas.height / 2);
+            ctx.stroke();
+        }
+
+        // --- REGION-FIRST WORLDWIDE NORMALIZATION & STRICT FILTERING ---
+        function setDetectedRegion(regionName) {
+            if (!regionName) return;
+            let detected = sanitizeText(regionName);
+            if (detected.includes(',')) detected = detected.split(',')[0].trim();
+
+            detected = detected
+                .replace(/Regierungsbezirk\s+/i, '')
+                .replace(/\s+Governorate$/i, '')
+                .replace(/\s+Voivodeship$/i, '')
+                .replace(/\s+Land$/i, '')
+                .trim();
+
+            const lower = detected.toLowerCase();
+            const map = {
+                'north rhine-westphalia': { api: 'Nordrhein-Westfalen', display: 'North Rhine-Westphalia', aliases: ['Nordrhein-Westfalen', 'North Rhine-Westphalia', 'NRW'] },
+                'nordrhein-westfalen': { api: 'Nordrhein-Westfalen', display: 'North Rhine-Westphalia', aliases: ['Nordrhein-Westfalen', 'North Rhine-Westphalia', 'NRW'] },
+                'rhineland-palatinate': { api: 'Rheinland-Pfalz', display: 'Rhineland-Palatinate', aliases: ['Rheinland-Pfalz', 'Rhineland-Palatinate', 'RLP'] },
+                'rheinland-pfalz': { api: 'Rheinland-Pfalz', display: 'Rhineland-Palatinate', aliases: ['Rheinland-Pfalz', 'Rhineland-Palatinate', 'RLP'] },
+                'bavaria': { api: 'Bayern', display: 'Bavaria', aliases: ['Bayern', 'Bavaria'] },
+                'bayern': { api: 'Bayern', display: 'Bavaria', aliases: ['Bayern', 'Bavaria'] },
+                'baden-württemberg': { api: 'Baden-Württemberg', display: 'Baden-Württemberg', aliases: ['Baden-Württemberg', 'Baden-Wuerttemberg', 'BW'] },
+                'hesse': { api: 'Hessen', display: 'Hesse', aliases: ['Hessen', 'Hesse'] },
+                'hessen': { api: 'Hessen', display: 'Hesse', aliases: ['Hessen', 'Hesse'] },
+                'lower saxony': { api: 'Niedersachsen', display: 'Lower Saxony', aliases: ['Niedersachsen', 'Lower Saxony'] },
+                'niedersachsen': { api: 'Niedersachsen', display: 'Lower Saxony', aliases: ['Niedersachsen', 'Lower Saxony'] },
+                'lesser poland': { api: 'Małopolskie', display: 'Lesser Poland', aliases: ['Małopolskie', 'Malopolskie', 'Małopolska', 'Lesser Poland'] },
+                'małopolskie': { api: 'Małopolskie', display: 'Lesser Poland', aliases: ['Małopolskie', 'Malopolskie', 'Małopolska', 'Lesser Poland'] },
+                'mazovia': { api: 'Mazowieckie', display: 'Mazovia', aliases: ['Mazowieckie', 'Mazovia'] },
+                'mazowieckie': { api: 'Mazowieckie', display: 'Mazovia', aliases: ['Mazowieckie', 'Mazovia'] }
+            };
+
+            if (map[lower]) {
+                userDetectedRegion = map[lower].api;
+                userDetectedRegionDisplay = map[lower].display;
+                userDetectedRegionAliases = map[lower].aliases;
+            } else {
+                userDetectedRegion = detected;
+                userDetectedRegionDisplay = detected;
+                userDetectedRegionAliases = [detected];
+            }
+        }
+
+        function matchesRegionalNetwork(stationNameLower) {
+            const key = (userDetectedRegion || '').toLowerCase();
+            const networks = REGIONAL_NETWORK_MAP[key] || [];
+            return networks.some(net => stationNameLower.includes(net));
+        }
+
+        function stationMatchesRegionMetadata(s) {
+            const haystack = `${s.state || ''} ${s.tags || ''} ${s.name || ''}`.toLowerCase();
+            if (userDetectedRegionAliases.some(alias => alias && haystack.includes(alias.toLowerCase()))) return true;
+            return matchesRegionalNetwork(sanitizeText(s.name).toLowerCase());
+        }
+
+        function stationMatchesSubregionOrCity(s) {
+            const haystack = `${s.state || ''} ${s.tags || ''} ${s.name || ''}`.toLowerCase();
+            const sub = (userDetectedSubregion || '').toLowerCase();
+            const city = (userDetectedCity || '').toLowerCase();
+            return Boolean((sub && haystack.includes(sub)) || (city && haystack.includes(city)));
+        }
+
+        function stationBelongsToOtherRegion(s) {
+            const currentRegionKey = (userDetectedRegion || '').toLowerCase();
+            const nameLower = sanitizeText(s.name).toLowerCase();
+            // If it's a known network for the user's region, don't exclude it
+            if (matchesRegionalNetwork(nameLower)) return false;
+
+            const stateLower = sanitizeText(s.state || '').toLowerCase();
+            const haystack = `${stateLower} ${nameLower}`;
+
+            // If station explicitly lists a state that does not match any of our region aliases
+            if (stateLower) {
+                const matchesOurs = userDetectedRegionAliases.some(alias => alias && stateLower.includes(alias.toLowerCase()));
+                if (!matchesOurs) {
+                    for (const [regionKey, keywords] of Object.entries(KNOWN_REGION_KEYWORDS)) {
+                        if (regionKey === currentRegionKey) continue;
+                        if (keywords.some(kw => stateLower.includes(kw))) {
+                            return true;
+                        }
+                    }
+                }
+            }
+
+            // Also check station name for explicit mentions of another region
+            for (const [regionKey, keywords] of Object.entries(KNOWN_REGION_KEYWORDS)) {
+                if (regionKey === currentRegionKey) continue;
+                const ownKeywords = KNOWN_REGION_KEYWORDS[currentRegionKey] || [];
+                if (ownKeywords.some(kw => haystack.includes(kw))) return false;
+                if (keywords.some(kw => new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(nameLower))) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // Normalize station name into a brand key so variants like "bigFM", "bigFM BW", "bigFM - Live" group together
+        function getBrandKey(name) {
+            const clean = sanitizeText(name).toLowerCase();
+            const stripped = clean
+                .replace(/\b(deutschland|germany|nrw|rlp|bw|bayern|hessen|berlin|hamburg|sachsen|online|live|stream|hd|hq|aac|mp3|radio|web|official|region|regional|nord|süd|west|ost)\b/gi, ' ')
+                .replace(/[^a-z0-9]/g, '');
+            // If stripping made it too short, fall back to alphanumeric full name
+            if (stripped.length >= 3) return stripped;
+            return clean.replace(/[^a-z0-9]/g, '');
+        }
+
+        function isTrashOrDeadStation(s) {
+            if (!s) return true;
+            if (s.lastcheckok === 0) return true;
+            if (s.stationuuid && sessionDeadUuids.has(s.stationuuid)) return true;
+
+            const streamUrl = (s.url_resolved || s.url || '').trim();
+            if (!streamUrl || !/^https?:\/\//i.test(streamUrl)) return true;
+
+            const name = sanitizeText(s.name);
+            const lower = name.toLowerCase();
+            if (!name || lower.length < 2) return true;
+            if (/\b(test stream|dead|offline|broken|placeholder|dummy|xyz123)\b/i.test(lower)) return true;
+
+            const clicks = Number(s.clickcount) || 0;
+            const votes = Number(s.votes) || 0;
+            const bitrate = Number(s.bitrate) || 0;
+            const hasIcon = Boolean(normalizeCoverUrl(s.favicon));
+            const isOverlyLongName = name.length > 55;
+            const isKnownRegional = matchesRegionalNetwork(lower);
+            const inDetectedRegion = stationMatchesRegionMetadata(s);
+            const inSubOrCity = stationMatchesSubregionOrCity(s);
+
+            if (!isKnownRegional && !hasIcon && isOverlyLongName && clicks < 25) return true;
+
+            // Only apply strict regional exclusion when NOT searching and in 'region' mode
+            if (!isSearchingMode && currentScopeMode === 'region') {
+                if (stationBelongsToOtherRegion(s)) return true;
+                if (!isKnownRegional && !inDetectedRegion && !inSubOrCity && clicks < 40 && votes < 5) return true;
+            }
+
+            if (!isKnownRegional && clicks === 0 && bitrate === 0 && votes === 0) return true;
+            return false;
+        }
+
+        function computeDuplicatePriorityScore(s) {
+            const uuid = s.stationuuid || '';
+            const cleanName = sanitizeText(s.name);
+            const clicks = Number(s.clickcount) || 0;
+            const votes = Number(s.votes) || 0;
+            const bitrate = Number(s.bitrate) || 0;
+            const hasIcon = Boolean(normalizeCoverUrl(s.favicon));
+            const isPlaying = uuid && uuid === currentStationUuid;
+            const isVerifiedWorking = uuid && verifiedWorkingUuids.has(uuid) && !sessionDeadUuids.has(uuid);
+            const isFailed = uuid && sessionDeadUuids.has(uuid);
+            const hasNormalName = cleanName.length > 0 && cleanName.length <= 45;
+            const spamPenalty = cleanName.length > 55 ? -1000 - (cleanName.length - 55) * 10 : 0;
+
+            let score = 0;
+            if (isPlaying) score += 100000000;
+            else if (isVerifiedWorking) score += 50000000;
+            if (isFailed) score -= 100000000;
+            if (hasIcon) score += 10000000; // Strongly prefer entries WITH logo
+            if (hasNormalName) score += 100000;
+            score += spamPenalty;
+            score += Math.min(clicks, 99999) + votes * 5 + Math.min(bitrate, 320);
+            return score;
+        }
+
+        function computeListOrderScore(s) {
+            const cleanName = sanitizeText(s.name);
+            const lower = cleanName.toLowerCase();
+            const clicks = Number(s.clickcount) || 0;
+            const votes = Number(s.votes) || 0;
+            const hasIcon = Boolean(normalizeCoverUrl(s.favicon));
+            const isPlaying = s.stationuuid && s.stationuuid === currentStationUuid ? 1 : 0;
+            const isRegionalNet = currentScopeMode === 'region' && matchesRegionalNetwork(lower) ? 1 : 0;
+            const isInRegion = currentScopeMode === 'region' && stationMatchesRegionMetadata(s) ? 1 : 0;
+            const isSubOrCity = currentScopeMode === 'region' && stationMatchesSubregionOrCity(s) ? 1 : 0;
+            const isNormalName = cleanName.length <= 55 ? 1 : 0;
+
+            const popularityTier = clicks >= 500 || votes >= 50 ? 3 : (clicks >= 60 || votes >= 8 ? 2 : 1);
+            return (
+                isPlaying * 1e12 +
+                isRegionalNet * 1e10 +
+                isInRegion * 1e9 +
+                isSubOrCity * 1e8 +
+                popularityTier * 1e7 +
+                clicks * 100 +
+                votes * 25 +
+                (hasIcon ? 5000 : 0) +
+                (isNormalName ? 250 : -500)
+            );
+        }
+
+        function filterBestStations(stations) {
+            // Pass 1: Filter out trash/dead stations and group by exact normalized name
+            const exactMap = new Map();
+            for (const s of stations) {
+                if (isTrashOrDeadStation(s)) continue;
+                const streamUrl = (s.url_resolved || s.url || '').trim();
+                const cleanName = sanitizeText(s.name);
+                const exactKey = cleanName.toLowerCase().replace(/[^a-z0-9]/g, '');
+                if (!exactKey) continue;
+
+                const normalized = { ...s, name: cleanName, url: streamUrl, _hasIcon: Boolean(normalizeCoverUrl(s.favicon)) };
+                const existing = exactMap.get(exactKey);
+                if (!existing || computeDuplicatePriorityScore(normalized) > computeDuplicatePriorityScore(existing)) {
+                    exactMap.set(exactKey, normalized);
+                }
+            }
+
+            // Pass 2: Group by brand family so logo-less variants (e.g. "bigFM" without icon) are discarded
+            // whenever a version WITH a logo exists
+            const brandHasIcon = new Set();
+            for (const s of exactMap.values()) {
+                if (s._hasIcon) {
+                    brandHasIcon.add(getBrandKey(s.name));
+                }
+            }
+
+            const deduped = [];
+            const seenBrands = new Map();
+            for (const s of exactMap.values()) {
+                const bKey = getBrandKey(s.name);
+                // If another station in this brand family HAS a logo, drop this logo-less entry
+                if (!s._hasIcon && brandHasIcon.has(bKey)) {
+                    continue;
+                }
+                const prev = seenBrands.get(bKey);
+                if (!prev || computeDuplicatePriorityScore(s) > computeDuplicatePriorityScore(prev)) {
+                    seenBrands.set(bKey, s);
+                }
+            }
+
+            for (const s of seenBrands.values()) {
+                deduped.push(s);
+            }
+
+            return deduped.sort((a, b) => computeListOrderScore(b) - computeListOrderScore(a));
+        }
+
+        async function tryFetchIpLocation() {
+            const providers = [
+                async () => {
+                    const response = await fetchWithTimeout('https://ipwho.is/', {}, 5000);
+                    const data = await response.json();
+                    if (data && data.success && (data.region || data.country)) {
+                        locationSource = 'ip';
+                        if (data.region) setDetectedRegion(data.region);
+                        if (data.country) userDetectedCountry = sanitizeText(data.country);
+                        if (data.country_code) userDetectedCountryCode = data.country_code.toUpperCase();
+                        if (data.city) userDetectedCity = sanitizeText(data.city);
+                        return true;
+                    }
+                    return false;
+                },
+                async () => {
+                    const response = await fetchWithTimeout('https://freeipapi.com/api/json', {}, 5000);
+                    const data = await response.json();
+                    if (data && (data.regionName || data.countryName)) {
+                        locationSource = 'ip';
+                        if (data.regionName) setDetectedRegion(data.regionName);
+                        if (data.countryName) userDetectedCountry = sanitizeText(data.countryName);
+                        if (data.countryCode) userDetectedCountryCode = data.countryCode.toUpperCase();
+                        if (data.cityName) userDetectedCity = sanitizeText(data.cityName);
+                        return true;
+                    }
+                    return false;
+                },
+                async () => {
+                    const response = await fetchWithTimeout('https://ipapi.co/json/', {}, 5000);
+                    const data = await response.json();
+                    if (data && (data.region || data.country_name)) {
+                        locationSource = 'ip';
+                        if (data.region) setDetectedRegion(data.region);
+                        if (data.country_name) userDetectedCountry = sanitizeText(data.country_name);
+                        if (data.country_code) userDetectedCountryCode = data.country_code.toUpperCase();
+                        if (data.city) userDetectedCity = sanitizeText(data.city);
+                        return true;
+                    }
+                    return false;
+                },
+                async () => {
+                    const response = await fetchWithTimeout('https://ipinfo.io/json', {}, 5000);
+                    const data = await response.json();
+                    if (data && (data.region || data.country)) {
+                        locationSource = 'ip';
+                        if (data.region) setDetectedRegion(data.region);
+                        if (data.country) userDetectedCountryCode = data.country.toUpperCase();
+                        if (data.city) userDetectedCity = sanitizeText(data.city);
+                        return true;
+                    }
+                    return false;
+                }
+            ];
+            for (const fn of providers) {
+                try { if (await fn()) return true; } catch (e) {}
+            }
+            return false;
+        }
+
+        function updateScopeToggleUI() {
+            const btn = document.getElementById('scopeToggleBtn');
+            if (btn) {
+                btn.textContent = currentScopeMode === 'country' ? '📍 Back to Region' : '🌍 Show Country';
+            }
+        }
+
+        function resetSearchStateUI() {
+            isSearchingMode = false;
+            currentSearchResultsBackup = [];
+            const sInEl = document.getElementById('sIn');
+            if (sInEl) sInEl.value = '';
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (clearBtn) clearBtn.style.display = 'none';
+        }
+
+        function toggleRegionCountryScope() {
+            resetSearchStateUI();
+            if (currentScopeMode === 'region') {
+                currentScopeMode = 'country';
+                updateScopeToggleUI();
+                fallbackToCountryStations();
+            } else {
+                currentScopeMode = 'region';
+                updateScopeToggleUI();
+                loadLocalStations(false);
+            }
+        }
+
+        function requestGpsLocation() {
+            if (navigator.geolocation) {
+                const resListEl = document.getElementById('resList');
+                if (resListEl) {
+                    resListEl.innerHTML = `<div style="padding:10px; opacity:0.7; font-size:13px; text-align:center;">Detecting region... 🗺️</div>`;
+                }
+
+                navigator.geolocation.getCurrentPosition(async (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    try {
+                        const res = await fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10&accept-language=en`, {}, 7000);
+                        const geoData = await res.json();
+
+                        if (geoData && geoData.address) {
+                            const state = geoData.address.state || geoData.address.province || geoData.address.region || geoData.address.county || geoData.address.state_district;
+                            const country = geoData.address.country;
+                            const countryCode = geoData.address.country_code;
+                            const city = geoData.address.city || geoData.address.town || geoData.address.village || geoData.address.suburb;
+
+                            if (country) userDetectedCountry = sanitizeText(country);
+                            if (countryCode) userDetectedCountryCode = countryCode.toUpperCase();
+                            if (city) userDetectedCity = sanitizeText(city);
+                            userDetectedSubregion = sanitizeText(geoData.address.county || geoData.address.state_district || geoData.address.district || '');
+                            locationSource = 'gps';
+
+                            if (state) {
+                                setDetectedRegion(state);
+                                const loaded = await loadLocalStations(true);
+                                if (!loaded) {
+                                    await fallbackToCountryStations();
+                                }
+                            } else {
+                                await fallbackToCountryStations();
+                            }
+                        } else {
+                            await fallbackToCountryStations();
+                        }
+                    } catch (e) {
+                        await fallbackToCountryStations();
+                    }
+                }, () => {
+                    fallbackToCountryStations();
+                }, { enableHighAccuracy: true, timeout: 10000 });
+            } else {
+                fallbackToCountryStations();
+            }
+        }
+
+        async function fetchCountryStationsList() {
+            let stations = [];
+            const code = (userDetectedCountryCode || '').trim().toUpperCase();
+            const countryName = (userDetectedCountry || '').trim();
+
+            if (code.length === 2) {
+                stations = await fetchFromRadioMirrors(
+                    `/json/stations/bycountrycodeexact/${encodeURIComponent(code)}?limit=${API_FETCH_LIMIT}&hidebroken=true&order=clickcount&reverse=true`
+                );
+            }
+            if (stations.length === 0 && countryName !== '') {
+                stations = await fetchFromRadioMirrors(
+                    `/json/stations/bycountry/${encodeURIComponent(countryName)}?limit=${API_FETCH_LIMIT}&hidebroken=true&order=clickcount&reverse=true`
+                );
+            }
+            // Final fallback to top global stations so the list is never completely empty
+            if (stations.length === 0) {
+                stations = await fetchFromRadioMirrors(
+                    `/json/stations/topclick/100`
+                );
+            }
+            return stations;
+        }
+
+        async function fallbackToCountryStations() {
+            isSearchingMode = false;
+            currentScopeMode = 'country';
+            updateScopeToggleUI();
+            const resListEl = document.getElementById('resList');
+            const mainTitleEl = document.getElementById('mainListTitle');
+
+            const label = sanitizeText(userDetectedCountry || userDetectedCountryCode || 'YOUR COUNTRY').toUpperCase();
+            if (mainTitleEl) {
+                mainTitleEl.textContent = `POPULAR STATIONS IN ${label} 🌍`;
+            }
+
+            if (resListEl) {
+                resListEl.innerHTML = `<div style="padding:10px; opacity:0.7; font-size:13px; text-align:center;">Loading country stations... 🌍</div>`;
+            }
+
+            const countryStations = await fetchCountryStationsList();
+            countryStationsBackup = filterBestStations(countryStations);
+
+            if (resListEl) {
+                if (countryStationsBackup.length > 0) {
+                    renderList(countryStationsBackup, resListEl);
+                } else {
+                    const emptyDiv = document.createElement('div');
+                    emptyDiv.style.cssText = 'padding:10px; opacity:0.5; font-size:13px; text-align:center;';
+                    emptyDiv.textContent = `No popular stations found for ${sanitizeText(userDetectedCountry)}. Try exact manual search!`;
+                    resListEl.innerHTML = '';
+                    resListEl.appendChild(emptyDiv);
+                }
+            }
+        }
+
+        async function initLocalSystem() {
+            const ipSuccess = await tryFetchIpLocation();
+            if (ipSuccess && userDetectedRegion) {
+                const success = await loadLocalStations(true);
+                if (success) return;
+            }
+
+            openGpsAppModal("We couldn't detect your region via IP. Would you like to allow GPS region detection? Refreshing the page restores default IP settings.");
+        }
+
+        function startBackgroundTracking() {
+            setInterval(async () => {
+                if (botSecurityState.permBlocked || isSearchingMode || currentScopeMode === 'country' || locationSource === 'gps') return;
+                const ipMoved = await tryFetchIpLocation();
+                if (ipMoved) {
+                    await loadLocalStations(false);
+                }
+            }, 300000);
+        }
+
+        async function loadLocalStations(allowAutoFallback = true) {
+            isSearchingMode = false;
+            currentScopeMode = 'region';
+            updateScopeToggleUI();
+            const mainTitleEl = document.getElementById('mainListTitle');
+            if (mainTitleEl) {
+                mainTitleEl.textContent = `POPULAR STATIONS IN ${sanitizeText(userDetectedRegionDisplay).toUpperCase()} 📍`;
+            }
+
+            const stateReqs = [];
+            for (const alias of userDetectedRegionAliases) {
+                stateReqs.push(fetchFromRadioMirrors(`/json/stations/bystateexact/${encodeURIComponent(alias)}?limit=${API_FETCH_LIMIT}&hidebroken=true&order=clickcount&reverse=true`));
+                stateReqs.push(fetchFromRadioMirrors(`/json/stations/bystate/${encodeURIComponent(alias)}?limit=${API_FETCH_LIMIT}&hidebroken=true&order=clickcount&reverse=true`));
+            }
+
+            const networkReqs = (REGIONAL_NETWORK_MAP[(userDetectedRegion || '').toLowerCase()] || []).slice(0, 6).map(net =>
+                fetchFromRadioMirrors(`/json/stations/byname/${encodeURIComponent(net)}?limit=200&hidebroken=true&order=clickcount&reverse=true`)
+            );
+
+            const countryRaw = await fetchCountryStationsList();
+            const stateResults = (await Promise.all(stateReqs)).flat();
+            const networkResults = (await Promise.all(networkReqs)).flat();
+            const matchedCountry = countryRaw.filter(s => stationMatchesRegionMetadata(s) || stationMatchesSubregionOrCity(s));
+
+            regionalStationsBackup = filterBestStations([...stateResults, ...networkResults, ...matchedCountry]);
+
+            if (regionalStationsBackup.length < 3) {
+                if (allowAutoFallback) {
+                    await fallbackToCountryStations();
+                    return countryStationsBackup.length > 0;
+                }
+                const resListEl = document.getElementById('resList');
+                if (resListEl && !isSearchingMode) {
+                    resListEl.innerHTML = `<div style="padding:10px; opacity:0.5; font-size:13px; text-align:center;">No stations found for ${sanitizeText(userDetectedRegionDisplay)}.</div>`;
+                }
+                return false;
+            }
+
+            const resListEl = document.getElementById('resList');
+            if (resListEl && !isSearchingMode) {
+                renderList(regionalStationsBackup, resListEl);
+            }
+            return true;
+        }
+
+        async function search() {
+            const sInEl = document.getElementById('sIn');
+            if (!sInEl) return;
+            const q = sInEl.value;
+            if (!q || q.trim() === '') return;
+
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (clearBtn) clearBtn.style.display = 'flex';
+
+            const mainTitleEl = document.getElementById('mainListTitle');
+            if (mainTitleEl) {
+                mainTitleEl.innerText = `SEARCH RESULTS`;
+            }
+
+            isSearchingMode = true;
+
+            try {
+                const data = await fetchFromRadioMirrors(
+                    `/json/stations/byname/${encodeURIComponent(q)}?hidebroken=true&limit=${API_FETCH_LIMIT}&order=clickcount&reverse=true`
+                );
+                currentSearchResultsBackup = filterBestStations(data);
+
+                const resListEl = document.getElementById('resList');
+                if (resListEl) {
+                    renderList(currentSearchResultsBackup, resListEl);
+                }
+            } catch (e) {}
+        }
+
+        function clearSearchAndShowPopular() {
+            resetSearchStateUI();
+
+            const mainTitleEl = document.getElementById('mainListTitle');
+            const label = currentScopeMode === 'country' ? userDetectedCountry : userDetectedRegionDisplay;
+            const icon = currentScopeMode === 'country' ? '🌍' : '📍';
+            if (mainTitleEl) {
+                mainTitleEl.textContent = `POPULAR STATIONS IN ${sanitizeText(label).toUpperCase()} ${icon}`;
+            }
+
+            const activeList = currentScopeMode === 'country' ? countryStationsBackup : regionalStationsBackup;
+            if (activeList.length === 0) {
+                if (currentScopeMode === 'country') fallbackToCountryStations();
+                else initLocalSystem();
+            } else {
+                const resListEl = document.getElementById('resList');
+                if (resListEl) {
+                    renderList(activeList, resListEl);
+                }
+            }
+        }
+
+        function renderList(data, container) {
+            if (!container) return;
+            container.innerHTML = '';
+            const visible = data.filter(s => !sessionDeadUuids.has(s.stationuuid));
+            if (visible.length === 0) {
+                container.innerHTML = `<div style="padding:20px; opacity:0.5; text-align:center; font-size:14px;">No stations found... 📻</div>`;
+                return;
+            }
+            const frag = document.createDocumentFragment();
+            visible.forEach(s => {
+                const isF = favs.some(f => f.stationuuid === s.stationuuid);
+                const isPlaying = s.stationuuid === currentStationUuid;
+
+                const div = document.createElement('div');
+                div.className = `item ${isPlaying ? 'playing-now' : ''}`;
+                div.setAttribute('data-uuid', s.stationuuid);
+
+                const iconBox = document.createElement('div');
+                iconBox.className = 'item-icon';
+                renderCoverInto(iconBox, s.favicon, s.name);
+
+                const nameBox = document.createElement('div');
+                nameBox.style.flex = '1';
+                nameBox.style.overflow = 'hidden';
+                const nameB = document.createElement('b');
+                nameB.textContent = sanitizeText(s.name);
+                nameBox.appendChild(nameB);
+
+                const star = document.createElement('div');
+                star.className = `star ${isF ? 'active' : ''}`;
+                star.textContent = '★';
+                star.onclick = (event) => {
+                    event.stopPropagation();
+                    localToggleFav(star, s);
+                };
+
+                div.appendChild(iconBox);
+                div.appendChild(nameBox);
+                div.appendChild(star);
+
+                div.onclick = () => { play(s); };
+                frag.appendChild(div);
+            });
+            container.appendChild(frag);
+        }
+
+        function localToggleFav(starEl, s) {
+            toggleFav(s);
+            if (starEl) starEl.classList.toggle('active');
+        }
+
+        function toggleFav(s) {
+            const idx = favs.findIndex(f => f.stationuuid === s.stationuuid);
+            if (idx === -1) favs.push(s); else favs.splice(idx, 1);
+            localStorage.setItem('RADIO_STATIONS_FINAL', JSON.stringify(favs));
+            renderFavs();
+        }
+
+        function renderFavs() {
+            const container = document.getElementById('favList');
+            if (!container) return;
+            container.innerHTML = '';
+            const visibleFavs = favs.filter(s => !sessionDeadUuids.has(s.stationuuid));
+            if (visibleFavs.length === 0) {
+                container.innerHTML = `<div style="padding:15px; opacity:0.4; font-size:13px; text-align:center; background: rgba(255,255,255,0.02); border-radius:10px;">No favorite stations added yet ★</div>`;
+                return;
+            }
+            visibleFavs.forEach(s => {
+                const isPlaying = s.stationuuid === currentStationUuid;
+                const div = document.createElement('div');
+                div.className = `item ${isPlaying ? 'playing-now' : ''}`;
+                div.setAttribute('data-uuid', s.stationuuid);
+
+                const iconBox = document.createElement('div');
+                iconBox.className = 'item-icon';
+                renderCoverInto(iconBox, s.favicon, s.name);
+
+                const nameBox = document.createElement('div');
+                nameBox.style.flex = '1';
+                nameBox.style.overflow = 'hidden';
+                const nameB = document.createElement('b');
+                nameB.textContent = sanitizeText(s.name);
+                nameBox.appendChild(nameB);
+
+                const star = document.createElement('div');
+                star.className = 'star active';
+                star.textContent = '★';
+                star.onclick = (event) => {
+                    event.stopPropagation();
+                    localToggleFav(star, s);
+                };
+
+                div.appendChild(iconBox);
+                div.appendChild(nameBox);
+                div.appendChild(star);
+
+                div.onclick = () => { play(s); };
+                container.appendChild(div);
+            });
+        }
+
+        function evictDeadStationAndTryNext(failedStation) {
+            if (!failedStation || !failedStation.stationuuid) return;
+            if (playbackTimeoutId) {
+                clearTimeout(playbackTimeoutId);
+                playbackTimeoutId = null;
+            }
+            sessionDeadUuids.add(failedStation.stationuuid);
+
+            regionalStationsBackup = regionalStationsBackup.filter(s => s.stationuuid !== failedStation.stationuuid);
+            countryStationsBackup = countryStationsBackup.filter(s => s.stationuuid !== failedStation.stationuuid);
+            currentSearchResultsBackup = currentSearchResultsBackup.filter(s => s.stationuuid !== failedStation.stationuuid);
+            renderFavs();
+
+            const activeList = isSearchingMode
+                ? currentSearchResultsBackup
+                : (currentScopeMode === 'country' ? countryStationsBackup : regionalStationsBackup);
+            renderList(activeList, document.getElementById('resList'));
+
+            const nextStation = activeList[0];
+            if (nextStation) {
+                play(nextStation);
+            } else {
+                pBtn.innerHTML = "▶";
+                targetWaveAmplitude = 0;
+            }
+        }
+
+        function play(s) {
+            const cleanName = sanitizeText(s.name);
+            const streamUrl = (s.url_resolved || s.url || '').trim();
+            if (!streamUrl) return;
+
+            currentStationUuid = s.stationuuid;
+            currentStationName = cleanName;
+            currentStationFavicon = s.favicon || "";
+            currentStationUrl = streamUrl;
+            currentStationObj = { ...s, name: cleanName, url: streamUrl };
+
+            const nameEl = document.getElementById('curName');
+            if (nameEl) nameEl.textContent = cleanName;
+            addToHistory(currentStationObj);
+
+            const mainBox = document.getElementById('mainIconBox');
+            renderCoverInto(mainBox, s.favicon, cleanName);
+
+            if (playbackTimeoutId) clearTimeout(playbackTimeoutId);
+            pBtn.innerHTML = "⏳";
+            audio.src = streamUrl;
+            audio.load();
+
+            playbackTimeoutId = setTimeout(() => {
+                if (audio.paused || audio.readyState === 0) {
+                    evictDeadStationAndTryNext(currentStationObj);
+                }
+            }, 9000);
+
+            audio.play().then(() => {
+                if (playbackTimeoutId) {
+                    clearTimeout(playbackTimeoutId);
+                    playbackTimeoutId = null;
+                }
+                if (currentStationUuid) verifiedWorkingUuids.add(currentStationUuid);
+                pBtn.innerHTML = "⏸";
+                updateMediaSession(cleanName, s.favicon);
+                targetWaveAmplitude = 14;
+                startVisualizer();
+
+                if (isTimerActiveAndSet) {
+                    runTimerInterval();
+                }
+            }).catch(() => {
+                evictDeadStationAndTryNext(currentStationObj);
+            });
+
+            renderFavs();
+
+            const resListEl = document.getElementById('resList');
+            if (resListEl) {
+                if (isSearchingMode && currentSearchResultsBackup.length > 0) {
+                    renderList(currentSearchResultsBackup, resListEl);
+                } else if (!isSearchingMode && currentScopeMode === 'country' && countryStationsBackup.length > 0) {
+                    renderList(countryStationsBackup, resListEl);
+                } else if (!isSearchingMode && currentScopeMode === 'region' && regionalStationsBackup.length > 0) {
+                    renderList(regionalStationsBackup, resListEl);
+                }
+            }
+        }
+
+        function togglePlay() {
+            if (!currentStationUrl) return;
+            if (audio.paused) {
+                pBtn.innerHTML = "⏳";
+                audio.src = currentStationUrl;
+                audio.load();
+
+                audio.play().then(() => {
+                    if (currentStationUuid) verifiedWorkingUuids.add(currentStationUuid);
+                    pBtn.innerHTML = "⏸";
+                    updateMediaSession(currentStationName, currentStationFavicon);
+                    targetWaveAmplitude = 14;
+                    startVisualizer();
+
+                    if (isTimerActiveAndSet) {
+                        runTimerInterval();
+                    }
+                }).catch(() => {
+                    evictDeadStationAndTryNext(currentStationObj);
+                });
+            } else {
+                audio.pause();
+                pBtn.innerHTML = "▶";
+                if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+                targetWaveAmplitude = 0;
+
+                if (isTimerActiveAndSet) {
+                    pauseTimerIntervalOnly();
+                }
+            }
+        }
+
+        function changeVolumeStep(amount) {
+            if (isIOS || !volSlider) return;
+            let v = volSlider.value * 1 + amount;
+            if (v < 0) v = 0; if (v > 1) v = 1;
+            volSlider.value = v;
+            audio.volume = v;
+        }
+
+        if (!isIOS && volSlider) {
+            volSlider.oninput = function() {
+                audio.volume = this.value;
+            };
+        }
+
+        let vInterval = null;
+        function startVisualizer() {
+            if (vInterval || !canvas || !ctx) return;
+            vInterval = setInterval(() => {
+                waveAmplitude += (targetWaveAmplitude - waveAmplitude) * 0.1;
+
+                if (targetWaveAmplitude === 0 && waveAmplitude < 0.05) {
+                    clearInterval(vInterval);
+                    vInterval = null;
+                    waveAmplitude = 0;
+                    drawStaticLine();
+                    return;
+                }
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.beginPath();
+                ctx.strokeStyle = '#007aff';
+                ctx.lineWidth = 3;
+                ctx.moveTo(0, canvas.height / 2);
+
+                for (let i = 0; i < canvas.width; i++) {
+                    const noise = Math.sin(i * 0.01 + Date.now() * 0.002) * (waveAmplitude * 0.2);
+                    const amp = Math.sin(i * 0.05 + Date.now() * 0.01) * (waveAmplitude + noise);
+                    ctx.lineTo(i, canvas.height / 2 + amp);
+                }
+                ctx.stroke();
+            }, 30);
+        }
+
+        window.onload = function() {
+            if (canvas) {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+            }
+            drawStaticLine();
+            renderCoverInto(document.getElementById('mainIconBox'), '', 'Radio Pro v15');
+
+            startBackgroundV3Check();
+
+            if (!botSecurityState.permBlocked) {
+                renderFavs();
+                initLocalSystem();
+                startBackgroundTracking();
+            }
+        };
+
+        window.onresize = function() {
+            if (canvas) {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+            }
+            drawStaticLine();
+        };
+    </script>
+</body>
+</html>
